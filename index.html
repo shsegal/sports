@@ -21,8 +21,9 @@ header{padding-block:14px 20px}
 .nav{display:flex;align-items:center;gap:4px}.nav b{min-width:8.2em;text-align:center}.nav button{width:44px;padding:0;font-size:22px}
 #total{font-size:clamp(54px,13vw,88px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
 .due{margin-top:12px}.acts{display:flex;gap:8px}
-#coaches{margin-top:14px;border-top:1px solid var(--line)}
-.co{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+#coaches{margin-top:24px;border-top:1px solid var(--line)}
+.co .acts{grid-column:1/-1;margin-top:6px}.co .acts button{flex:1;padding-inline:8px}
+.co{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
 .co p b{font-size:18px}.co p span{display:block;font-size:14px;color:var(--soft)}
 .co .sum{text-align:end}.co .sum b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .soft{color:var(--soft)}
@@ -76,13 +77,11 @@ input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:1
 #toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#10252e;color:#fff;border:1px solid #52707c;border-radius:12px;padding:8px 16px;display:flex;align-items:center;gap:12px;min-height:52px}
 #toast button{background:none;color:var(--ball)}
 @media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}#mc{margin-top:22px}}
-@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.co{grid-template-columns:auto minmax(0,1fr) auto}.co .acts{grid-column:1/-1;margin-top:6px}.co .acts button{flex:1;padding-inline:8px}}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="w" id="top">
 <div class="row"><h1>האימונים שלי</h1><div class="nav"><button id="prev" aria-label="חודש קודם">›</button><b id="month"></b><button id="next" aria-label="חודש הבא">‹</button></div></div>
 <div class="due"><p>סה״כ לחודש</p><div id="total">–</div><p id="status" class="soft"></p></div>
-<div id="coaches"></div>
-<div class="acts" style="margin-top:14px"><button id="rep">דוחות וגרפים</button><button id="prices">עדכון מחירים</button></div>
 <div class="sync"><span id="sync"></span><button id="link" class="main" hidden>חיבור ל־Google Drive</button><button id="baks" hidden>גיבויים</button></div>
 <p id="msg" role="alert" hidden></p>
 </header>
@@ -95,7 +94,10 @@ input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:1
 <span class="t">טניס</span><span id="p-tennis"></span><span class="plus" id="b-tennis"></span></button>
 </section>
 <main class="w" id="home"><div class="cols">
-<section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו אימון</span></div><div id="cal"></div></section>
+<section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו אימון</span></div><div id="cal"></div>
+<div id="coaches"></div>
+<div class="acts" style="margin-top:14px"><button id="rep">דוחות וגרפים</button><button id="prices">עדכון מחירים</button></div>
+</section>
 <section><h2 id="lh">אימונים</h2><div id="list"></div></section></div>
 </main>
 <main class="w" id="reports" hidden><section class="year"><button id="back">חזרה לאימונים</button><div class="row" style="margin-top:14px"><h2 id="yh" tabindex="-1"></h2><div class="nav"><button id="yp" aria-label="שנה קודמת">›</button><button id="yn" aria-label="שנה הבאה">‹</button></div></div>
