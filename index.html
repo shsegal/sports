@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>האימונים שלי</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10252e,#eef6f8);--soft:light-dark(#546871,#a3b7bf);--line:light-dark(#dbe3e6,#27404b);--field:light-dark(#eff4f5,#142a34);--sea:#0a6785;--clay:#b2472a;--ball:#dcf03c;--err:light-dark(#a8201a,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:18px;font-weight:700}h2{font-size:22px;font-weight:700;line-height:1.2}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;background:var(--field);padding:8px 16px;cursor:pointer;font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid light-dark(#10252e,#dcf03c);outline-offset:2px}
+.main{background:var(--ball);color:#17240a}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{padding-block:14px 20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav{display:flex;align-items:center;gap:4px}.nav b{min-width:8.2em;text-align:center}.nav button{width:44px;padding:0;font-size:22px}
+#total{font-size:clamp(54px,13vw,88px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.due{margin-top:12px}.acts{display:flex;gap:8px}
+#coaches{margin-top:14px;border-top:1px solid var(--line)}
+.co{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.co p b{font-size:18px}.co p span{display:block;font-size:14px;color:var(--soft)}
+.co .sum{text-align:end}.co .sum b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.soft{color:var(--soft)}
+#add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#add button{position:relative;overflow:hidden;border-radius:0;color:#fff;height:clamp(230px,34vw,320px);padding:18px max(16px,4vw);text-align:start;display:flex;flex-direction:column;align-items:flex-start}
+#add button:disabled{opacity:1}
+#add svg{position:absolute;inset:0;width:100%;height:100%}
+#add button>span{position:relative}
+#add .t{font-size:clamp(23px,4.6vw,38px);font-weight:800;line-height:1.1}
+#add .plus{margin-top:auto;background:var(--ball);color:#17240a;border-radius:99px;padding:9px 18px;font-weight:700}
+#add button:active .plus{transform:scale(.95)}
+#add button:focus-visible{outline-offset:-6px;outline-color:#fff}
+#sea{background:var(--sea)}#court{background:var(--clay)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;padding-block:28px}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+#cal i{font-style:normal;text-align:center;color:var(--soft);font-size:14px}
+#cal button{padding:5px 0;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-radius:8px}
+#cal .today{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#cal .sel{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:3px;height:14px}.d{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
+.swim{background:var(--sea)}.tennis{background:var(--clay)}
+#list button{width:100%;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;display:flex;gap:12px;align-items:center;text-align:start;font-weight:400}
+#list span:nth-child(2){flex:1;overflow-wrap:anywhere}#list small{display:block;font-size:14px;color:var(--soft)}
+#list b{font-variant-numeric:tabular-nums}
+.year{padding-block:8px 32px}
+#bars{margin-top:12px}#bars button{width:100%;background:none;display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0;text-align:start}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden}
+.sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--soft)}.sync button{color:var(--ink)}.sync .main{color:#17240a}#blist{display:grid;gap:8px;margin-block:14px}
+#msg{padding-block:10px;color:var(--err);font-weight:500}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}
+form{display:grid;gap:14px;margin-top:14px}label{display:grid;gap:4px;font-weight:500}
+input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px}
+#toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#10252e;color:#fff;border:1px solid #52707c;border-radius:12px;padding:8px 16px;display:flex;align-items:center;gap:12px;min-height:52px}
+#toast button{background:none;color:var(--ball)}
+@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.co{grid-template-columns:auto minmax(0,1fr) auto}.co .acts{grid-column:1/-1;margin-top:6px}.co .acts button{flex:1;padding-inline:8px}}
+</style></head><body>
+<header class="w">
+<div class="row"><h1>האימונים שלי</h1><div class="nav"><button id="prev" aria-label="חודש קודם">›</button><b id="month"></b><button id="next" aria-label="חודש הבא">‹</button></div></div>
+<div class="due"><p>סה״כ לחודש</p><div id="total">–</div><p id="status" class="soft"></p></div>
+<div id="coaches"></div>
+<div class="sync"><span id="sync"></span><button id="link" class="main" hidden>חיבור ל־Google Drive</button><button id="baks" hidden>גיבויים</button></div>
+<p id="msg" role="alert" hidden></p>
+</header>
+<section id="add" aria-label="הוספת אימון">
+<button id="sea" data-t="swim" disabled>
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0f7c9b" d="M0 105q50-22 100 0t100 0 100 0 100 0v195H0z"/><path fill="#1593b0" d="M0 160q50-22 100 0t100 0 100 0 100 0v140H0z"/><g><path d="M104 172Q128 108 176 122L200 138" fill="none" stroke="#e9b48c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 176q50-34 128-8l-8 20H172z" fill="#e9b48c"/><path d="M226 158q40-6 70 10l-8 20h-58z" fill="#10252e"/><circle cx="160" cy="162" r="21" fill="#e9b48c"/><path d="M140 158a21 21 0 0 1 41-2z" fill="#dcf03c"/></g><path fill="#0b718f" d="M0 184q50-20 100 0t100 0 100 0 100 0v116H0z"/><path fill="none" stroke="#bfeaf2" stroke-width="4" stroke-linecap="round" d="M74 178q26-9 50 4M296 180q26-9 48 3"/><path fill="#085a75" d="M0 238q50-20 100 0t100 0 100 0 100 0v62H0z"/></svg>
+<span class="t">שחיה בים</span><span id="p-swim"></span><span class="plus" id="b-swim"></span></button>
+<button id="court" data-t="tennis" disabled>
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c65a38" d="M95 90h210l75 210H20z"/><path fill="none" stroke="#fff" stroke-width="4" d="M95 90h210l75 210M95 90 20 300M122 90 62 300M278 90l60 210M200 160v140"/><path fill="#1d3038" opacity=".55" d="M50 118h300v42H50z"/><path stroke="#fff" stroke-width="6" d="M46 118h308"/><path stroke="#10252e" stroke-width="6" d="M48 112v54M352 112v54"/><ellipse cx="262" cy="226" rx="24" ry="6" fill="#8c341d"/><circle cx="250" cy="196" r="23" fill="#dcf03c"/><path fill="none" stroke="#fff" stroke-width="3" d="M233 181q18 14 5 35M267 180q-17 14-4 33"/></svg>
+<span class="t">טניס</span><span id="p-tennis"></span><span class="plus" id="b-tennis"></span></button>
+</section>
+<main class="w"><div class="cols">
+<section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו אימון</span></div><div id="cal"></div></section>
+<section><h2 id="lh">אימונים</h2><div id="list"></div></section></div>
+<section class="year"><div class="row"><div><h2 id="yh"></h2><p id="ys" class="soft"></p></div><button id="prices" disabled>עדכון מחירים</button></div><div id="bars"></div></section></main>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">עריכת אימון</h2><form id="ef">
+<label>פעילות<select id="e-type"><option value="swim">שחיה בים</option><option value="tennis">טניס</option></select></label>
+<label>תאריך<input id="e-date" type="date" required></label>
+<label>מחיר (₪)<input id="e-price" type="number" min="0" step="any" inputmode="decimal" required></label>
+<label>הערה<input id="e-note" maxlength="200"></label>
+<div class="row"><button class="main">שמירה</button><button type="button" id="del">מחיקה</button><button type="button" data-x>ביטול</button></div></form></dialog>
+<dialog id="pdlg" aria-labelledby="ph"><h2 id="ph">מחיר לאימון</h2><p class="soft">חל על אימונים חדשים. אימונים שכבר נרשמו שומרים על המחיר שלהם.</p><form id="pf">
+<label>שחיה בים, גיא (₪)<input id="s-swim" type="number" min="0" step="any" inputmode="decimal" required></label>
+<label>טניס, ג׳רמי (₪)<input id="s-tennis" type="number" min="0" step="any" inputmode="decimal" required></label>
+<div class="row"><button class="main">שמירה</button><button type="button" data-x>ביטול</button></div></form></dialog>
+<dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">שחזור מגיבוי</h2><p class="soft">לפני השחזור נשמר גיבוי של המצב הנוכחי.</p><div id="blist"></div><button type="button" data-x>סגירה</button></dialog>
+<dialog id="gdlg" aria-labelledby="gh"><h2 id="gh">מזהה הלקוח של Google</h2><p class="soft">אותו Client ID שמופיע בקוד של מעקב הסדרות, בקבוע GCID.</p><form id="gf"><label>Client ID<input id="g-id" dir="ltr" required pattern="\s*[0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com\s*"></label><div class="row"><button class="main">שמירה</button><button type="button" data-x>ביטול</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">ביטול</button></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+// Client ID של Google (אותו אחד כמו במעקב הסדרות). אינו סודי.
+const GCID='';
+{
+const $=i=>document.getElementById(i),N={swim:'שחיה בים',tennis:'טניס'},T=['swim','tennis'],C={swim:'גיא',tennis:'ג׳רמי'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const fmt=(s,o)=>D(s).toLocaleDateString('he-IL',o),mon=s=>fmt(s,{month:'long',year:'numeric'}),day=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'});
+const money=n=>(+n||0).toLocaleString('he-IL',{maximumFractionDigits:2})+' ₪';
+const r2=n=>Math.round(n*100)/100;
+const cnt=n=>n===1?'אימון אחד':n+' אימונים';
+const sum=a=>Math.round(a.reduce((x,s)=>x+s.price,0)*100)/100;
+let all=[],pays={},prices={swim:60,tennis:125},view=today().slice(0,7),sel=null,edit=null,undoFn=null,timer;
+const inM=m=>all.filter(s=>s.date.slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+const err=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+function toast(t,u){clearTimeout(timer);$('tt').textContent=t;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)}
+async function run(f,t,u){
+  try{f();err();toast(t,u);draw();return true}
+  catch{const m='השמירה במכשיר נכשלה. ייתכן שהאחסון בדפדפן מלא או חסום.';err(m);toast(m);draw();return false}
+}
+const put=s=>touch({id:s.id,k:'session',type:s.type,date:s.date,price:s.price,note:s.note,at:s.at}),rm=id=>touch({id,del:1});
+
+/* ---------- אחסון מקומי ומיזוג ---------- */
+const LS='trainingTracker.v1',LD='trainingTracker.dirty',LK='trainingTracker.drive',LG='trainingTracker.gcid',FILE='training-tracker.json',BK='training-backup-',KEEP=180*864e5;
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const items=v=>{const a=Array.isArray(v)?v:v?.items;if(!Array.isArray(a))throw Error('bad file');return a.filter(x=>x&&typeof x.id==='string'&&Number.isFinite(x.u))};
+const readLocal=()=>{const t=get(LS);if(!t)return[];try{return items(JSON.parse(t))}catch{return[]}};
+const merge=(...ls)=>{const m=new Map();for(const x of ls.flat()){const o=m.get(x.id);if(!o||x.u>o.u||x.u===o.u&&x.del&&!o.del)m.set(x.id,x)}
+  return[...m.values()].filter(x=>!x.del||Date.now()-x.u<KEEP).sort((a,b)=>a.id<b.id?-1:1)};
+const sig=a=>a.map(x=>x.id+':'+x.u+':'+(x.del?1:0)).sort().join('|');
+let store=readLocal(),dirty=get(LD)==='1';
+function derive(){
+  const L=store.filter(x=>!x.del);
+  all=L.filter(x=>x.k==='session'&&N[x.type]&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({id:x.id,type:x.type,date:x.date,price:+x.price||0,note:String(x.note||''),at:+x.at||0}));
+  pays={};for(const x of L){const q=x.k==='payment'&&/^pay-(\d{4}-\d\d)(?:-(swim|tennis))?$/.exec(x.id);if(q)(pays[q[1]]??={})[q[2]||'old']=+x.amount||0}
+  const p=L.find(x=>x.id==='prices');prices=p?{swim:+p.swim||0,tennis:+p.tennis||0}:{swim:60,tennis:125};
+}
+function commit(a){const m=merge(readLocal(),a);localStorage.setItem(LS,JSON.stringify(m));store=m;derive()}
+const setDirty=v=>{localStorage.setItem(LD,v?'1':'0');dirty=v};
+function touch(...xs){const old=new Map(merge(readLocal(),store).map(x=>[x.id,x.u])),now=Date.now();
+  setDirty(true);commit([...store,...xs.map(x=>({...x,u:Math.max(now,(old.get(x.id)||0)+1)}))]);schedulePush()}
+
+/* ---------- Google Drive ---------- */
+const SCOPE='https://www.googleapis.com/auth/drive.appdata',API='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
+const gcid=()=>GCID||get(LG)||'';
+let tok=null,exp=0,client=null,wait=null,needTap=false,syncing=null,state='',pushT,backed='',force=false;
+const linked=()=>get(LK)==='1';
+function ask(prompt){
+  if(wait)return wait.p;
+  const w={};w.p=new Promise((a,b)=>{w.a=a;w.b=b});wait=w;
+  const end=(e,r)=>{if(wait!==w)return;wait=null;clearTimeout(w.t);if(e){needTap=true;w.b(Error('auth'))}else{tok=r.access_token;exp=Date.now()+r.expires_in*1000;needTap=false;w.a(tok)}};
+  try{
+    client=google.accounts.oauth2.initTokenClient({client_id:gcid(),scope:SCOPE,callback:r=>end(r.error||!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE),r),error_callback:()=>end(true)});
+    w.t=setTimeout(()=>end(true),prompt?20000:180000);
+    client.requestAccessToken({prompt});
+  }catch{end(true)}
+  return w.p;
+}
+const token=()=>tok&&Date.now()<exp-36e4?Promise.resolve(tok):needTap?Promise.reject(Error('auth')):ask('none');
+async function api(url,o={}){
+  const t=await token(),r=await fetch(url,{...o,headers:{...o.headers,Authorization:'Bearer '+t}});
+  if(r.status===401)tok=null;
+  if(!r.ok)throw Error('http '+r.status);
+  return r;
+}
+async function find(q){let out=[],page='';do{const j=await(await api(API+'?'+new URLSearchParams({spaces:'appDataFolder',q,fields:'nextPageToken,files(id,name)',orderBy:'createdTime',...(page?{pageToken:page}:{})}))).json();out.push(...j.files);page=j.nextPageToken}while(page);return out}
+const load=async id=>items(await(await api(API+'/'+encodeURIComponent(id)+'?alt=media')).json());
+const pack=a=>JSON.stringify({v:1,items:a});
+function create(name,a){const b='tt'+Math.random().toString(36).slice(2);
+  return api(UP+'?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name,parents:['appDataFolder']})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${pack(a)}\r\n--${b}--`})}
+const backups=async()=>(await find(`name contains '${BK}'`)).filter(f=>f.name.startsWith(BK)).sort((a,b)=>a.name<b.name?1:-1);
+async function backup(name,a){await create(name,a);for(const f of(await backups()).slice(8))await api(API+'/'+encodeURIComponent(f.id),{method:'DELETE'})}
+async function daily(remote){const d=today();if(backed===d||!remote.length)return;
+  if(!(await backups()).some(f=>f.name===BK+d+'.json'))await backup(BK+d+'.json',remote);backed=d}
+async function doSync(){
+  const fs=await find(`name='${FILE}'`),rs=[];for(const f of fs)rs.push(await load(f.id).catch(e=>{if(force&&(e.message==='bad file'||e instanceof SyntaxError))return[];throw e}));
+  const remote=rs[0]||[];
+  commit(rs.flat());                       // ממזג עם המצב המקומי העדכני ביותר
+  const out=store,s=sig(out);
+  if(!fs.length){if(out.length)await create(FILE,out)}
+  else if(s!==sig(remote)){await daily(remote);await api(UP+'/'+encodeURIComponent(fs[0].id)+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:pack(out)})}
+  if(sig(merge(readLocal(),store))===s)setDirty(false);else schedulePush();
+}
+function syncNow(){
+  if(!linked())return Promise.resolve(false);
+  if(syncing)return syncing;
+  if(state!=='ok')state='busy';status();
+  return syncing=doSync().then(()=>{state='ok';return true},e=>{state=e.message==='auth'?'auth':e.message==='bad file'||e instanceof SyntaxError?'bad':'off';return false}).finally(()=>{syncing=null;if(!$('dlg').open)draw();status()});
+}
+const schedulePush=()=>{clearTimeout(pushT);pushT=setTimeout(syncNow,1500);status()};
+function status(){
+  const l=linked(),auth=l&&(state==='auth'||needTap);
+  $('sync').textContent=!l?'נשמר רק במכשיר הזה':auth?'נשמר במכשיר. צריך להתחבר שוב לדרייב':state==='bad'?'הקובץ בדרייב פגום ולא נדרס. אפשר לשחזר מגיבוי':state==='off'?'אין קשר לדרייב. השינויים שמורים במכשיר':state!=='ok'?'מסתנכרן עם הדרייב…':dirty?'שומר בדרייב…':'נשמר בדרייב';
+  $('link').hidden=l&&!auth;$('link').textContent=l?'התחברות מחדש':'חיבור ל־Google Drive';$('baks').hidden=!l||auth;
+}
+async function restore(id){
+  const old=await load(id);                // קוראים לפני הכול, כדי שניקוי גיבויים לא ימחק אותו
+  if(syncing)await syncing;
+  force=true;const k=await syncNow().finally(()=>force=false); // שחזור מפורש רשאי להחליף קובץ פגום
+  if(!k)throw Error('sync');
+  const n=new Date();await backup(BK+today()+'-pre-restore-'+p2(n.getHours())+p2(n.getMinutes())+p2(n.getSeconds())+'.json',store);
+  const has=new Set(old.map(x=>x.id));
+  touch(...old,...store.filter(x=>!x.del&&!has.has(x.id)).map(x=>({id:x.id,del:1})));
+  draw();return syncNow();
+}
+
+const kind=(m,t)=>inM(m).filter(s=>s.type===t);
+// תשלומים לחודש לפי פעילות. רישום ישן, מלפני ההפרדה בין המאמנים, מתחלק ביניהם.
+function paidOf(m){const p=pays[m]||{};if(p.old===undefined)return{swim:p.swim||0,tennis:p.tennis||0};
+  const a=Math.min(p.old,sum(kind(m,'swim')));return{swim:p.swim??a,tennis:p.tennis??r2(p.old-a)}}
+function setPaid(m,v){touch(...T.map(t=>v[t]?{id:`pay-${m}-${t}`,k:'payment',amount:v[t]}:{id:`pay-${m}-${t}`,del:1}),...(pays[m]?.old!==undefined?[{id:'pay-'+m,del:1}]:[]))}
+function draw(){
+  const L=inM(view),tot=sum(L),paid=paidOf(view),now=today();
+  $('month').textContent=mon(view);$('next').disabled=view>=now.slice(0,7);
+  const owe=r2(T.reduce((x,t)=>x+Math.max(0,sum(kind(view,t))-paid[t]),0));
+  $('total').textContent=money(tot);
+  $('status').textContent=!L.length?'עוד לא נרשמו אימונים בחודש הזה':owe?'נשאר לשלם '+money(owe):'הכול שולם';
+  const fb=document.activeElement?.closest?.('#coaches button'),fk=fb&&[fb.dataset.a,fb.dataset.t];
+  $('coaches').innerHTML=T.map(t=>{const a=L.filter(s=>s.type===t),c=sum(a),p=paid[t],l=r2(c-p);
+    return`<div class="co"><span class="d ${t}"></span><p><b>${C[t]}</b><span>${N[t]}, ${a.length?cnt(a.length):'אין אימונים'}</span></p><p class="sum"><b>${money(c)}</b><span>${!c&&!p?'אין מה לשלם':!p?'לא שולם':l>0?'נשאר לשלם '+money(l):l<0?'שולם ביתר '+money(-l):'שולם'}</span></p><div class="acts"><button data-a="pay" data-t="${t}" class="${p&&l<=0?'':'main'}" ${!c&&!p?'disabled':''} aria-label="${p&&l<=0?'ביטול סימון התשלום':'סימון כשולם'}, ${C[t]}">${p&&l<=0?'ביטול התשלום':'סימון כשולם'}</button><button data-a="copy" data-t="${t}" ${a.length?'':'disabled'} aria-label="העתקת סיכום, ${C[t]}">העתקת סיכום</button></div></div>`}).join('');
+  if(fk)$('coaches').querySelector(`[data-a="${fk[0]}"][data-t="${fk[1]}"]`)?.focus();
+  $('prices').disabled=false;
+  for(const t of T){$('p-'+t).textContent=money(prices[t])+' לאימון עם '+C[t];$('b-'+t).textContent=sel&&sel!==now?'הוספה ל־'+fmt(sel,{day:'numeric',month:'numeric'}):'הוספה להיום'}
+  $('sea').disabled=$('court').disabled=false;
+  $('hint').textContent=sel?'נבחר '+day(sel):'בחרו יום כדי להוסיף לו אימון';
+  const foc=document.activeElement?.dataset?.d,f=D(view),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+  let h=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(f.getDay());
+  for(let i=1;i<=n;i++){const d=view+'-'+p2(i),a=L.filter(s=>s.date===d);
+    h+=`<button data-d="${d}" class="${d===now?'today ':''}${d===sel?'sel':''}" aria-pressed="${d===sel}" aria-label="${esc(day(d)+(a.length?', '+a.map(s=>N[s.type]).join(', '):''))}" ${d>now?'disabled':''}>${i}<span class="dots">${a.slice(0,2).map(s=>`<span class="d ${s.type}"></span>`).join('')}${a.length>2?'+':''}</span></button>`}
+  $('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-d="${foc}"]`)?.focus();
+  $('lh').textContent=L.length?cnt(L.length)+' החודש':'אימונים';
+  $('list').innerHTML=L.length?L.map(s=>`<button data-id="${esc(s.id)}" aria-label="${esc('עריכה: '+N[s.type]+', '+day(s.date))}"><span class="d ${s.type}"></span><span>${N[s.type]}<small>${esc(day(s.date))}${s.note?' · '+esc(s.note):''}</small></span><b>${money(s.price)}</b><span class="soft">עריכה</span></button>`).join(''):`<p class="soft" style="margin-top:12px">לחצו על הים או על המגרש כדי לרשום אימון.</p>`;
+  const y=view.slice(0,4),ms=[...Array(12)].map((_,i)=>y+'-'+p2(i+1)).filter(m=>inM(m).length||T.some(t=>paidOf(m)[t])),mx=Math.max(1,...ms.map(m=>sum(inM(m))));
+  $('yh').textContent='שנת '+y+': '+money(sum(all.filter(s=>s.date.startsWith(y))));
+  $('ys').textContent=T.map(t=>C[t]+': '+money(sum(all.filter(s=>s.type===t&&s.date.startsWith(y))))).join(' · ');
+  $('bars').innerHTML=ms.map(m=>{const a=inM(m),t=sum(a),q=paidOf(m),u=T.filter(k=>sum(a.filter(s=>s.type===k))>q[k]);return`<button data-m="${m}"><span>${fmt(m,{month:'long'})}</span><span class="bar">${T.map(k=>`<span class="${k}" style="width:${sum(a.filter(s=>s.type===k))/mx*100}%"></span>`).join('')}</span><span><b>${money(t)}</b> <span class="soft">${!u.length?'שולם':u.length===1?'לא שולם ל'+C[u[0]]:'לא שולם'}</span></span></button>`}).join('')||'<p class="soft">כאן יופיע הסכום של כל חודש.</p>';
+}
+$('add').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  const t=b.dataset.t,s={id:crypto.randomUUID(),type:t,date:sel||today(),price:prices[t],note:'',at:Date.now()};
+  view=s.date.slice(0,7);run(()=>put(s),`נרשם: ${N[t]}, ${day(s.date)}`,()=>run(()=>rm(s.id),'האימון הוסר'))};
+$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=sel===b.dataset.d?null:b.dataset.d;draw()}};
+const go=n=>{const d=D(view);d.setMonth(d.getMonth()+n);view=iso(d).slice(0,7);sel=null;draw()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('bars').onclick=e=>{const b=e.target.closest('[data-m]');if(b){view=b.dataset.m;sel=null;draw();scrollTo(0,0)}};
+$('undo').onclick=()=>{const f=undoFn;$('toast').hidden=true;f&&f()};
+$('coaches').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.t,m=view;
+  if(b.dataset.a==='copy')return copy(m,k);
+  const old=paidOf(m),c=sum(kind(m,k)),v=old[k]&&c<=old[k]?0:c;
+  run(()=>setPaid(m,{...old,[k]:v}),v?`${C[k]}, ${mon(m)}: סומן כשולם ${money(v)}`:`סימון התשלום ל${C[k]} בוטל`,()=>run(()=>setPaid(m,{...paidOf(m),[k]:old[k]}),'הפעולה בוטלה'))};
+async function copy(m,k){const a=kind(m,k).reverse(),p=paidOf(m)[k],c=sum(a);
+  const x=[`סיכום אימוני ${N[k]}, ${mon(m)}`,`${cnt(a.length)}: ${a.map(s=>fmt(s.date,{day:'numeric',month:'numeric'})).join(', ')}`,'סה״כ: '+money(c),...(p?['שולם: '+money(p),...(c>p?['נשאר לתשלום: '+money(r2(c-p))]:[])]:[])].join('\n');
+  try{await navigator.clipboard.writeText(x);toast(`הסיכום הועתק. אפשר להדביק בהודעה ל${C[k]}`)}catch{toast('ההעתקה נחסמה בדפדפן')}}
+function open(s,v=s){edit=s.id;$('e-type').value=v.type;$('e-date').value=v.date;$('e-date').max=today();$('e-price').value=v.price;$('e-note').value=v.note;$('dlg').showModal()}
+$('list').onclick=e=>{const b=e.target.closest('[data-id]'),s=b&&all.find(x=>x.id===b.dataset.id);if(s)open(s)};
+$('e-type').onchange=()=>$('e-price').value=prices[$('e-type').value];
+$('ef').onsubmit=async e=>{e.preventDefault();const o=all.find(s=>s.id===edit);if(!o){$('dlg').close();return toast('האימון כבר נמחק')}
+  const s={...o,type:$('e-type').value,date:$('e-date').value,price:+$('e-price').value,note:$('e-note').value.trim()};
+  $('dlg').close();if(!await run(()=>put(s),'האימון עודכן',()=>run(()=>put(o),'השינוי בוטל')))open(o,s)};
+$('del').onclick=()=>{const o=all.find(s=>s.id===edit);$('dlg').close();if(o)run(()=>rm(o.id),'האימון נמחק',()=>run(()=>put(o),'האימון שוחזר'))};
+$('prices').onclick=()=>{for(const t of T)$('s-'+t).value=prices[t];$('pdlg').showModal()};
+$('pf').onsubmit=async e=>{e.preventDefault();const v={swim:+$('s-swim').value,tennis:+$('s-tennis').value};$('pdlg').close();if(!await run(()=>touch({id:'prices',k:'prices',...v}),'המחירים עודכנו')){for(const t of T)$('s-'+t).value=v[t];$('pdlg').showModal()}};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+$('link').onclick=()=>{
+  if(!gcid())return $('gdlg').showModal();
+  if(!window.google?.accounts)return toast('שירות ההתחברות של Google עוד לא נטען. נסו שוב בעוד רגע');
+  ask('').then(()=>{localStorage.setItem(LK,'1');state='';return syncNow()}).then(k=>toast(k?'מחובר. האימונים נשמרים בדרייב':'התחברנו, אבל הסנכרון נכשל'),()=>{status();toast('ההתחברות לדרייב לא הושלמה')});
+};
+$('gf').onsubmit=e=>{e.preventDefault();localStorage.setItem(LG,$('g-id').value.trim());$('gdlg').close();toast('נשמר. עכשיו לחצו שוב על חיבור')};
+$('baks').onclick=async()=>{$('blist').textContent='טוען…';$('bdlg').showModal();
+  try{const L=await backups();$('blist').textContent=L.length?'':'עדיין אין גיבויים. גיבוי נוצר פעם ביום, לפני השמירה הראשונה.';
+    for(const f of L){const b=document.createElement('button'),n=f.name.slice(BK.length,-5);b.textContent=day(n.slice(0,10))+(n.length>10?', לפני שחזור ('+n.slice(-6,-4)+':'+n.slice(-4,-2)+')':'');
+      b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='לחצו שוב כדי לשחזר: '+b.textContent;return}
+        $('blist').querySelectorAll('button').forEach(x=>x.disabled=true);
+        try{const k=await restore(f.id);toast(k?'השחזור הושלם':'השחזור נשמר במכשיר ויעלה לדרייב כשיהיה קשר')}catch{toast('השחזור נכשל. הנתונים לא השתנו')}$('bdlg').close()};
+      $('blist').append(b)}
+  }catch{$('blist').textContent='לא ניתן לטעון את הגיבויים כרגע.'}};
+addEventListener('storage',e=>{if(e.key===LS){store=merge(readLocal(),store);derive();if(!$('dlg').open)draw()}if(e.key===LD)dirty=get(LD)==='1';status()});
+addEventListener('online',()=>{needTap=false;syncNow()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
+setInterval(()=>{if(!document.hidden&&!needTap)syncNow()},20000);
+derive();draw();status();
+if(linked()){let n=0;const t=setInterval(()=>{if(window.google?.accounts||++n>40){clearInterval(t);syncNow()}},250)}
+}
+</script></body></html>
