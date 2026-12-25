@@ -4,7 +4,7 @@
 <title>האימונים שלי</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10252e,#eef6f8);--soft:light-dark(#546871,#a3b7bf);--line:light-dark(#dbe3e6,#27404b);--field:light-dark(#eff4f5,#142a34);--sea:#0a6785;--clay:#b2472a;--ball:#dcf03c;--err:light-dark(#a8201a,#ff9d92)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10252e,#eef6f8);--soft:light-dark(#546871,#a3b7bf);--line:light-dark(#dbe3e6,#27404b);--field:light-dark(#eff4f5,#142a34);--sea:#0a6785;--clay:#b2472a;--ball:#dcf03c;--c1:light-dark(#0b7fa6,#2f93b8);--c2:light-dark(#b2472a,#d0623f);--err:light-dark(#a8201a,#ff9d92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -43,11 +43,29 @@ header{padding-block:14px 20px}
 #cal .today{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #cal .sel{background:var(--ink);color:var(--bg)}
 .dots{display:flex;gap:3px;height:14px}.d{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
-.swim{background:var(--sea)}.tennis{background:var(--clay)}
+.swim{background:var(--c1)}.tennis{background:var(--c2)}
 #list button{width:100%;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;display:flex;gap:12px;align-items:center;text-align:start;font-weight:400}
-#list span:nth-child(2){flex:1;overflow-wrap:anywhere}#list small{display:block;font-size:14px;color:var(--soft)}
+#list button span:first-child{display:none}#list button span:nth-child(2){flex:1;overflow-wrap:anywhere}#list small{display:block;font-size:14px;color:var(--soft)}
 #list b{font-variant-numeric:tabular-nums}
-.year{padding-block:8px 32px}
+.grp{margin-top:14px}.grp+.grp{margin-top:24px}
+.grp h3{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.grp h3 em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft);flex:1}.grp h3 strong{font-size:26px;font-weight:800;line-height:1}
+.year{padding-block:28px 40px;border-top:1px solid var(--line)}h3{font-size:18px;margin:0}
+#kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px 28px}#kpi b{display:block;font-size:clamp(24px,6vw,36px);font-weight:800;line-height:1.1}#kpi span{font-size:14px;color:var(--soft)}
+.rep{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px 48px;margin-bottom:36px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:4px}.lg span{display:flex;gap:6px;align-items:center}
+.read{min-height:24px;font-size:14px;margin-top:8px}
+#mc{position:relative;height:200px;margin-top:26px;margin-inline-start:26px}
+.gl{position:absolute;inset-inline:0;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}.gl span{position:absolute;inset-inline-start:-26px;top:-10px;font-variant-numeric:tabular-nums}
+.ms{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.ms button{min-height:0;height:calc(100% + 30px);padding:0;background:none;border-radius:6px;display:grid;grid-template-rows:200px 30px}
+.ms button:hover,.ms button.on{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ms i{display:flex;align-items:flex-end;justify-content:center;gap:2px;font-style:normal}.ms i span{width:min(20px,38%);border-radius:4px 4px 0 0}
+.ms small{font-size:13px;line-height:30px;font-weight:400}
+#wd{margin-top:16px;display:grid;gap:8px}.wr{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center}
+.wr div{display:flex;gap:2px;align-items:center}.wr div span{height:18px}.wr div span:nth-last-child(2){border-end-end-radius:4px;border-start-end-radius:4px}.wr b{margin-inline-start:6px;font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:start;padding:8px 4px;border-bottom:1px solid var(--line)}
 #bars{margin-top:12px}#bars button{width:100%;background:none;display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0;text-align:start}
 .bar{display:flex;height:22px;border-radius:4px;overflow:hidden}
 .sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--soft)}.sync button{color:var(--ink)}.sync .main{color:#17240a}#blist{display:grid;gap:8px;margin-block:14px}
@@ -57,6 +75,7 @@ form{display:grid;gap:14px;margin-top:14px}label{display:grid;gap:4px;font-weigh
 input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px}
 #toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#10252e;color:#fff;border:1px solid #52707c;border-radius:12px;padding:8px 16px;display:flex;align-items:center;gap:12px;min-height:52px}
 #toast button{background:none;color:var(--ball)}
+@media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}#mc{margin-top:22px}}
 @media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.co{grid-template-columns:auto minmax(0,1fr) auto}.co .acts{grid-column:1/-1;margin-top:6px}.co .acts button{flex:1;padding-inline:8px}}
 </style></head><body>
 <header class="w">
@@ -77,7 +96,12 @@ input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:1
 <main class="w"><div class="cols">
 <section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו אימון</span></div><div id="cal"></div></section>
 <section><h2 id="lh">אימונים</h2><div id="list"></div></section></div>
-<section class="year"><div class="row"><div><h2 id="yh"></h2><p id="ys" class="soft"></p></div><button id="prices" disabled>עדכון מחירים</button></div><div id="bars"></div></section></main>
+<section class="year"><div class="row"><h2 id="yh"></h2><div class="nav"><button id="yp" aria-label="שנה קודמת">›</button><button id="yn" aria-label="שנה הבאה">‹</button></div></div>
+<div id="kpi"></div>
+<div class="rep"><section><h3>אימונים לפי חודש</h3><p class="lg"><span><i class="d swim"></i>שחיה בים</span><span><i class="d tennis"></i>טניס</span></p><p id="read" class="read" role="status"></p><div id="mc"></div>
+<details style="margin-top:36px"><summary>הצגה כטבלה</summary><table><thead><tr><th>חודש</th><th>שחיה בים</th><th>טניס</th><th>סה״כ</th></tr></thead><tbody id="mt"></tbody></table></details></section>
+<section><h3>אימונים לפי יום בשבוע</h3><p class="lg"><span><i class="d swim"></i>שחיה בים</span><span><i class="d tennis"></i>טניס</span></p><div id="wd"></div></section></div>
+<div class="row"><div><h3>תשלומים לפי חודש</h3><p id="ys" class="soft"></p></div><button id="prices">עדכון מחירים</button></div><div id="bars"></div></section></main>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">עריכת אימון</h2><form id="ef">
 <label>פעילות<select id="e-type"><option value="swim">שחיה בים</option><option value="tennis">טניס</option></select></label>
 <label>תאריך<input id="e-date" type="date" required></label>
@@ -205,6 +229,24 @@ const kind=(m,t)=>inM(m).filter(s=>s.type===t);
 function paidOf(m){const p=pays[m]||{};if(p.old===undefined)return{swim:p.swim||0,tennis:p.tennis||0};
   const a=Math.min(p.old,sum(kind(m,'swim')));return{swim:p.swim??a,tennis:p.tennis??r2(p.old-a)}}
 function setPaid(m,v){touch(...T.map(t=>v[t]?{id:`pay-${m}-${t}`,k:'payment',amount:v[t]}:{id:`pay-${m}-${t}`,del:1}),...(pays[m]?.old!==undefined?[{id:'pay-'+m,del:1}]:[]))}
+let focusM=null;
+function report(y){
+  const Y=all.filter(s=>s.date.startsWith(y)),M=[...Array(12)].map((_,i)=>{const m=y+'-'+p2(i+1);return{m,swim:kind(m,'swim').length,tennis:kind(m,'tennis').length}});
+  const act=M.filter(x=>x.swim+x.tennis).length||1,dec=n=>n.toLocaleString('he-IL',{maximumFractionDigits:1});
+  $('kpi').innerHTML=[[dec(Y.length),'אימונים השנה'],[dec(Y.length/act),'אימונים בממוצע לחודש פעיל'],[money(Math.round(sum(Y)/act)),'עלות ממוצעת לחודש פעיל']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const top=Math.max(...M.flatMap(x=>[x.swim,x.tennis])),step=[1,2,5,10,20,50,100].find(k=>top<=k*4)||200,max=Math.max(step*2,Math.ceil(top/step)*step);
+  const foc=document.activeElement?.dataset?.r;
+  let g='';for(let v=0;v<=max;v+=step)g+=`<div class="gl" style="bottom:${v/max*100}%"><span>${v}</span></div>`;
+  const say=x=>fmt(x.m,{month:'long'})+': '+T.map(t=>N[t]+' '+x[t]).join(', ')+', סה״כ '+(x.swim+x.tennis);
+  $('mc').innerHTML=g+'<div class="ms">'+M.map((x,i)=>`<button data-r="${x.m}" aria-label="${say(x)}"><i>${T.map(t=>`<span class="${t}" style="height:${x[t]/max*100}%"></span>`).join('')}</i><small>${i+1}</small></button>`).join('')+'</div>';
+  const pick=m=>{const x=M.find(k=>k.m===m);if(!x)return;focusM=m;$('read').textContent=say(x);$('mc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r===m))};
+  $('mc').onpointerover=$('mc').onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(b.dataset.r)};pickM=pick;
+  pick(focusM?.startsWith(y)?focusM:view);if(foc)$('mc').querySelector(`[data-r="${foc}"]`)?.focus();
+  $('mt').innerHTML=M.filter(x=>x.swim+x.tennis).map(x=>`<tr><td>${fmt(x.m,{month:'long'})}</td><td>${x.swim}</td><td>${x.tennis}</td><td>${x.swim+x.tennis}</td></tr>`).join('')||'<tr><td colspan="4">אין אימונים בשנה הזאת</td></tr>';
+  const W=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'].map((n,i)=>({n,...Object.fromEntries(T.map(t=>[t,Y.filter(s=>s.type===t&&D(s.date).getDay()===i).length]))})),wm=Math.max(1,...W.map(w=>w.swim+w.tennis));
+  $('wd').innerHTML=W.map(w=>`<div class="wr" title="${T.map(t=>N[t]+' '+w[t]).join(', ')}"><span>${w.n}</span><div>${T.filter(t=>w[t]).map(t=>`<span class="${t}" style="width:${w[t]/wm*85}%" role="img" aria-label="${N[t]} ${w[t]}"></span>`).join('')}<b>${w.swim+w.tennis}</b></div></div>`).join('');
+}
+let pickM=null;
 function draw(){
   const L=inM(view),tot=sum(L),paid=paidOf(view),now=today();
   $('month').textContent=mon(view);$('next').disabled=view>=now.slice(0,7);
@@ -224,19 +266,22 @@ function draw(){
   for(let i=1;i<=n;i++){const d=view+'-'+p2(i),a=L.filter(s=>s.date===d);
     h+=`<button data-d="${d}" class="${d===now?'today ':''}${d===sel?'sel':''}" aria-pressed="${d===sel}" aria-label="${esc(day(d)+(a.length?', '+a.map(s=>N[s.type]).join(', '):''))}" ${d>now?'disabled':''}>${i}<span class="dots">${a.slice(0,2).map(s=>`<span class="d ${s.type}"></span>`).join('')}${a.length>2?'+':''}</span></button>`}
   $('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-d="${foc}"]`)?.focus();
-  $('lh').textContent=L.length?cnt(L.length)+' החודש':'אימונים';
-  $('list').innerHTML=L.length?L.map(s=>`<button data-id="${esc(s.id)}" aria-label="${esc('עריכה: '+N[s.type]+', '+day(s.date))}"><span class="d ${s.type}"></span><span>${N[s.type]}<small>${esc(day(s.date))}${s.note?' · '+esc(s.note):''}</small></span><b>${money(s.price)}</b><span class="soft">עריכה</span></button>`).join(''):`<p class="soft" style="margin-top:12px">לחצו על הים או על המגרש כדי לרשום אימון.</p>`;
+  $('lh').textContent=L.length?'החודש: '+cnt(L.length):'אימונים החודש';
+  $('list').innerHTML=T.map(t=>{const a=L.filter(s=>s.type===t);return`<div class="grp" data-k="${t}"><h3><span class="d ${t}"></span>${N[t]}<em>${C[t]}${a.length?', '+money(sum(a)):''}</em><strong>${a.length}</strong></h3>${a.map(s=>`<button data-id="${esc(s.id)}" aria-label="${esc('עריכה: '+N[t]+', '+day(s.date))}"><span></span><span>${esc(day(s.date))}${s.note?`<small>${esc(s.note)}</small>`:''}</span><b>${money(s.price)}</b><span class="soft">עריכה</span></button>`).join('')||`<p class="soft" style="padding-top:10px">אין אימונים החודש</p>`}</div>`}).join('');
   const y=view.slice(0,4),ms=[...Array(12)].map((_,i)=>y+'-'+p2(i+1)).filter(m=>inM(m).length||T.some(t=>paidOf(m)[t])),mx=Math.max(1,...ms.map(m=>sum(inM(m))));
-  $('yh').textContent='שנת '+y+': '+money(sum(all.filter(s=>s.date.startsWith(y))));
+  $('yh').textContent='דוחות לשנת '+y;$('yn').disabled=y>=now.slice(0,4);report(y);
   $('ys').textContent=T.map(t=>C[t]+': '+money(sum(all.filter(s=>s.type===t&&s.date.startsWith(y))))).join(' · ');
   $('bars').innerHTML=ms.map(m=>{const a=inM(m),t=sum(a),q=paidOf(m),u=T.filter(k=>sum(a.filter(s=>s.type===k))>q[k]);return`<button data-m="${m}"><span>${fmt(m,{month:'long'})}</span><span class="bar">${T.map(k=>`<span class="${k}" style="width:${sum(a.filter(s=>s.type===k))/mx*100}%"></span>`).join('')}</span><span><b>${money(t)}</b> <span class="soft">${!u.length?'שולם':u.length===1?'לא שולם ל'+C[u[0]]:'לא שולם'}</span></span></button>`}).join('')||'<p class="soft">כאן יופיע הסכום של כל חודש.</p>';
 }
 $('add').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   const t=b.dataset.t,s={id:crypto.randomUUID(),type:t,date:sel||today(),price:prices[t],note:'',at:Date.now()};
-  view=s.date.slice(0,7);run(()=>put(s),`נרשם: ${N[t]}, ${day(s.date)}`,()=>run(()=>rm(s.id),'האימון הוסר'))};
+  view=focusM=s.date.slice(0,7);run(()=>put(s),`נרשם: ${N[t]}, ${day(s.date)}`,()=>run(()=>rm(s.id),'האימון הוסר'))};
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=sel===b.dataset.d?null:b.dataset.d;draw()}};
-const go=n=>{const d=D(view);d.setMonth(d.getMonth()+n);view=iso(d).slice(0,7);sel=null;draw()};
+const go=n=>{const d=D(view);d.setMonth(d.getMonth()+n);view=iso(d).slice(0,7);focusM=view;sel=null;draw()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('mc').addEventListener('focusin',e=>{const b=e.target.closest('[data-r]');if(b)pickM?.(b.dataset.r)});
+const goY=n=>{const m=+view.slice(0,4)+n+view.slice(4);view=m>today().slice(0,7)?today().slice(0,7):m;sel=null;draw()};
+$('yp').onclick=()=>goY(-1);$('yn').onclick=()=>goY(1);
 $('bars').onclick=e=>{const b=e.target.closest('[data-m]');if(b){view=b.dataset.m;sel=null;draw();scrollTo(0,0)}};
 $('undo').onclick=()=>{const f=undoFn;$('toast').hidden=true;f&&f()};
 $('coaches').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.t,m=view;
