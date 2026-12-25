@@ -95,7 +95,8 @@ input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:1
 <script>
 // Client ID של Google (אותו אחד כמו במעקב הסדרות). אינו סודי.
 const GCID='';
-{
+(()=>{
+'use strict'; // בלי זה פונקציות כאן דורסות את window.open, שחלון ההתחברות של Google צריך
 const $=i=>document.getElementById(i),N={swim:'שחיה בים',tennis:'טניס'},T=['swim','tennis'],C={swim:'גיא',tennis:'ג׳רמי'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
@@ -245,12 +246,12 @@ $('coaches').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)re
 async function copy(m,k){const a=kind(m,k).reverse(),p=paidOf(m)[k],c=sum(a);
   const x=[`סיכום אימוני ${N[k]}, ${mon(m)}`,`${cnt(a.length)}: ${a.map(s=>fmt(s.date,{day:'numeric',month:'numeric'})).join(', ')}`,'סה״כ: '+money(c),...(p?['שולם: '+money(p),...(c>p?['נשאר לתשלום: '+money(r2(c-p))]:[])]:[])].join('\n');
   try{await navigator.clipboard.writeText(x);toast(`הסיכום הועתק. אפשר להדביק בהודעה ל${C[k]}`)}catch{toast('ההעתקה נחסמה בדפדפן')}}
-function open(s,v=s){edit=s.id;$('e-type').value=v.type;$('e-date').value=v.date;$('e-date').max=today();$('e-price').value=v.price;$('e-note').value=v.note;$('dlg').showModal()}
-$('list').onclick=e=>{const b=e.target.closest('[data-id]'),s=b&&all.find(x=>x.id===b.dataset.id);if(s)open(s)};
+function openEdit(s,v=s){edit=s.id;$('e-type').value=v.type;$('e-date').value=v.date;$('e-date').max=today();$('e-price').value=v.price;$('e-note').value=v.note;$('dlg').showModal()}
+$('list').onclick=e=>{const b=e.target.closest('[data-id]'),s=b&&all.find(x=>x.id===b.dataset.id);if(s)openEdit(s)};
 $('e-type').onchange=()=>$('e-price').value=prices[$('e-type').value];
 $('ef').onsubmit=async e=>{e.preventDefault();const o=all.find(s=>s.id===edit);if(!o){$('dlg').close();return toast('האימון כבר נמחק')}
   const s={...o,type:$('e-type').value,date:$('e-date').value,price:+$('e-price').value,note:$('e-note').value.trim()};
-  $('dlg').close();if(!await run(()=>put(s),'האימון עודכן',()=>run(()=>put(o),'השינוי בוטל')))open(o,s)};
+  $('dlg').close();if(!await run(()=>put(s),'האימון עודכן',()=>run(()=>put(o),'השינוי בוטל')))openEdit(o,s)};
 $('del').onclick=()=>{const o=all.find(s=>s.id===edit);$('dlg').close();if(o)run(()=>rm(o.id),'האימון נמחק',()=>run(()=>put(o),'האימון שוחזר'))};
 $('prices').onclick=()=>{for(const t of T)$('s-'+t).value=prices[t];$('pdlg').showModal()};
 $('pf').onsubmit=async e=>{e.preventDefault();const v={swim:+$('s-swim').value,tennis:+$('s-tennis').value};$('pdlg').close();if(!await run(()=>touch({id:'prices',k:'prices',...v}),'המחירים עודכנו')){for(const t of T)$('s-'+t).value=v[t];$('pdlg').showModal()}};
@@ -276,5 +277,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()}
 setInterval(()=>{if(!document.hidden&&!needTap)syncNow()},20000);
 derive();draw();status();
 if(linked()){let n=0;const t=setInterval(()=>{if(window.google?.accounts||++n>40){clearInterval(t);syncNow()}},250)}
-}
+})();
 </script></body></html>
