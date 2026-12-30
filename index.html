@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>האימונים שלי</title>
+<title>מעקב תשלומים</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10252e,#eef6f8);--soft:light-dark(#546871,#a3b7bf);--line:light-dark(#dbe3e6,#27404b);--field:light-dark(#eff4f5,#142a34);--sea:#0a6785;--clay:#b2472a;--ball:#dcf03c;--c1:light-dark(#0b7fa6,#2f93b8);--c2:light-dark(#b2472a,#d0623f);--err:light-dark(#a8201a,#ff9d92)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a21);--ink:light-dark(#10252e,#eef6f8);--soft:light-dark(#546871,#a3b7bf);--line:light-dark(#dbe3e6,#27404b);--field:light-dark(#eff4f5,#142a34);--sea:#0a6785;--clay:#b2472a;--ball:#dcf03c;--c1:light-dark(#0b7fa6,#2f93b8);--c2:light-dark(#b2472a,#d0623f);--c3:light-dark(#7d46d6,#a873e6);--c4:light-dark(#2f8a3c,#2f9e4a);--c5:light-dark(#d8558f,#dc5b94);--c6:light-dark(#a87400,#b98412);--c7:light-dark(#6b7a82,#8a9aa2);--err:light-dark(#a8201a,#ff9d92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -27,16 +27,17 @@ header{padding-block:14px 20px}
 .co p b{font-size:18px}.co p span{display:block;font-size:14px;color:var(--soft)}
 .co .sum{text-align:end}.co .sum b{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .soft{color:var(--soft)}
-#add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-#add button{position:relative;overflow:hidden;border-radius:0;color:#fff;height:clamp(230px,34vw,320px);padding:18px max(16px,4vw);text-align:start;display:flex;flex-direction:column;align-items:flex-start}
+#add{display:flex;flex-wrap:wrap}#add button{flex:1 1 30%}
+#add button{position:relative;overflow:hidden;border-radius:0;color:#fff;height:clamp(190px,30vw,300px);padding:18px max(16px,4vw);text-align:start;display:flex;flex-direction:column;align-items:flex-start}
 #add button:disabled{opacity:1}
 #add svg{position:absolute;inset:0;width:100%;height:100%}
 #add button>span{position:relative}
-#add .t{font-size:clamp(23px,4.6vw,38px);font-weight:800;line-height:1.1}
+#add .t{font-size:clamp(22px,3.4vw,34px);font-weight:800;line-height:1.1}
 #add .plus{margin-top:auto;background:var(--ball);color:#17240a;border-radius:99px;padding:9px 18px;font-weight:700}
 #add button:active .plus{transform:scale(.95)}
 #add button:focus-visible{outline-offset:-6px;outline-color:#fff}
-#sea{background:var(--sea)}#court{background:var(--clay)}
+#addnew{display:block;width:100%;min-height:52px;border-radius:0}
+#alist{display:grid;gap:8px;margin-block:14px}#alist button{display:flex;align-items:center;gap:12px;text-align:start}#alist span:nth-child(2){flex:1}#alist small{display:block;color:var(--soft);font-size:14px;font-weight:400}.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;height:22px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;padding-block:28px}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
 #cal i{font-style:normal;text-align:center;color:var(--soft);font-size:14px}
@@ -44,7 +45,6 @@ header{padding-block:14px 20px}
 #cal .today{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #cal .sel{background:var(--ink);color:var(--bg)}
 .dots{display:flex;gap:3px;height:14px}.d{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
-.swim{background:var(--c1)}.tennis{background:var(--c2)}
 #list button{width:100%;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;display:flex;gap:12px;align-items:center;text-align:start;font-weight:400}
 #list button span:first-child{display:none}#list button span:nth-child(2){flex:1;overflow-wrap:anywhere}#list small{display:block;font-size:14px;color:var(--soft)}
 #list b{font-variant-numeric:tabular-nums}
@@ -61,7 +61,7 @@ header{padding-block:14px 20px}
 .ms{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .ms button{min-height:0;height:calc(100% + 30px);padding:0;background:none;border-radius:6px;display:grid;grid-template-rows:200px 30px}
 .ms button:hover,.ms button.on{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.ms i{display:flex;align-items:flex-end;justify-content:center;gap:2px;font-style:normal}.ms i span{width:min(20px,38%);border-radius:4px 4px 0 0}
+.ms i{display:flex;align-items:flex-end;justify-content:center;gap:2px;font-style:normal}.ms i.st{flex-direction:column-reverse;align-items:center;justify-content:flex-start}.ms i.st span{width:min(20px,60%)}.ms i span{width:min(20px,calc(76%/var(--n,2)));border-radius:4px 4px 0 0}
 .ms small{font-size:13px;line-height:30px;font-weight:400}
 #wd{margin-top:16px;display:grid;gap:8px}.wr{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px;align-items:center}
 .wr div{display:flex;gap:2px;align-items:center}.wr div span{height:18px}.wr div span:nth-last-child(2){border-end-end-radius:4px;border-start-end-radius:4px}.wr b{margin-inline-start:6px;font-size:14px}
@@ -71,51 +71,51 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 .bar{display:flex;height:22px;border-radius:4px;overflow:hidden}
 .sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--soft)}.sync button{color:var(--ink)}.sync .main{color:#17240a}#blist{display:grid;gap:8px;margin-block:14px}
 #msg{padding-block:10px;color:var(--err);font-weight:500}
-dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}
+dialog{max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:22px}dialog::backdrop{background:#0009}
 form{display:grid;gap:14px;margin-top:14px}label{display:grid;gap:4px;font-weight:500}
 input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:10px;background:var(--field);padding:0 12px;font-size:16px}
 #toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#10252e;color:#fff;border:1px solid #52707c;border-radius:12px;padding:8px 16px;display:flex;align-items:center;gap:12px;min-height:52px}
 #toast button{background:none;color:var(--ball)}
 @media(max-width:760px){.rep{grid-template-columns:minmax(0,1fr)}#mc{margin-top:22px}}
-@media(max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#add button{flex-basis:40%;height:200px}#add svg{top:24px;height:calc(100% - 24px)}.cols{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="w" id="top">
-<div class="row"><h1>האימונים שלי</h1><div class="nav"><button id="prev" aria-label="חודש קודם">›</button><b id="month"></b><button id="next" aria-label="חודש הבא">‹</button></div></div>
+<div class="row"><h1>מעקב תשלומים</h1><div class="nav"><button id="prev" aria-label="חודש קודם">›</button><b id="month"></b><button id="next" aria-label="חודש הבא">‹</button></div></div>
 <div class="due"><p>סה״כ לחודש</p><div id="total">–</div><p id="status" class="soft"></p></div>
 <div class="sync"><span id="sync"></span><button id="link" class="main" hidden>חיבור ל־Google Drive</button><button id="baks" hidden>גיבויים</button></div>
 <p id="msg" role="alert" hidden></p>
 </header>
-<section id="add" aria-label="הוספת אימון">
-<button id="sea" data-t="swim" disabled>
-<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0f7c9b" d="M0 105q50-22 100 0t100 0 100 0 100 0v195H0z"/><path fill="#1593b0" d="M0 160q50-22 100 0t100 0 100 0 100 0v140H0z"/><g><path d="M104 172Q128 108 176 122L200 138" fill="none" stroke="#e9b48c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 176q50-34 128-8l-8 20H172z" fill="#e9b48c"/><path d="M226 158q40-6 70 10l-8 20h-58z" fill="#10252e"/><circle cx="160" cy="162" r="21" fill="#e9b48c"/><path d="M140 158a21 21 0 0 1 41-2z" fill="#dcf03c"/></g><path fill="#0b718f" d="M0 184q50-20 100 0t100 0 100 0 100 0v116H0z"/><path fill="none" stroke="#bfeaf2" stroke-width="4" stroke-linecap="round" d="M74 178q26-9 50 4M296 180q26-9 48 3"/><path fill="#085a75" d="M0 238q50-20 100 0t100 0 100 0 100 0v62H0z"/></svg>
-<span class="t">שחיה בים</span><span id="p-swim"></span><span class="plus" id="b-swim"></span></button>
-<button id="court" data-t="tennis" disabled>
-<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c65a38" d="M95 90h210l75 210H20z"/><path fill="none" stroke="#fff" stroke-width="4" d="M95 90h210l75 210M95 90 20 300M122 90 62 300M278 90l60 210M200 160v140"/><path fill="#1d3038" opacity=".55" d="M50 118h300v42H50z"/><path stroke="#fff" stroke-width="6" d="M46 118h308"/><path stroke="#10252e" stroke-width="6" d="M48 112v54M352 112v54"/><ellipse cx="262" cy="226" rx="24" ry="6" fill="#8c341d"/><circle cx="250" cy="196" r="23" fill="#dcf03c"/><path fill="none" stroke="#fff" stroke-width="3" d="M233 181q18 14 5 35M267 180q-17 14-4 33"/></svg>
-<span class="t">טניס</span><span id="p-tennis"></span><span class="plus" id="b-tennis"></span></button>
-</section>
+<section id="add" aria-label="רישום פעילות"></section>
+<button id="addnew">+ פעילות חדשה</button>
 <main class="w" id="home"><div class="cols">
-<section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו אימון</span></div><div id="cal"></div>
+<section><div class="row"><h2>לוח החודש</h2><span class="soft" id="hint">בחרו יום כדי להוסיף לו פעילות</span></div><div id="cal"></div>
 <div id="coaches"></div>
-<div class="acts" style="margin-top:14px"><button id="rep">דוחות וגרפים</button><button id="prices">עדכון מחירים</button></div>
+<div class="acts" style="margin-top:14px"><button id="rep">דוחות וגרפים</button><button id="manage">ניהול פעילויות</button></div>
 </section>
-<section><h2 id="lh">אימונים</h2><div id="list"></div></section></div>
+<section><h2 id="lh">פעילויות</h2><div id="list"></div></section></div>
 </main>
-<main class="w" id="reports" hidden><section class="year"><button id="back">חזרה לאימונים</button><div class="row" style="margin-top:14px"><h2 id="yh" tabindex="-1"></h2><div class="nav"><button id="yp" aria-label="שנה קודמת">›</button><button id="yn" aria-label="שנה הבאה">‹</button></div></div>
+<main class="w" id="reports" hidden><section class="year"><button id="back">חזרה לעמוד הראשי</button><div class="row" style="margin-top:14px"><h2 id="yh" tabindex="-1"></h2><div class="nav"><button id="yp" aria-label="שנה קודמת">›</button><button id="yn" aria-label="שנה הבאה">‹</button></div></div>
 <div id="kpi"></div>
-<div class="rep"><section><h3>אימונים לפי חודש</h3><p class="lg"><span><i class="d swim"></i>שחיה בים</span><span><i class="d tennis"></i>טניס</span></p><p id="read" class="read" role="status"></p><div id="mc"></div>
-<details style="margin-top:36px"><summary>הצגה כטבלה</summary><table><thead><tr><th>חודש</th><th>שחיה בים</th><th>טניס</th><th>סה״כ</th></tr></thead><tbody id="mt"></tbody></table></details></section>
-<section><h3>אימונים לפי יום בשבוע</h3><p class="lg"><span><i class="d swim"></i>שחיה בים</span><span><i class="d tennis"></i>טניס</span></p><div id="wd"></div></section></div>
+<div class="rep"><section><h3>פעילויות לפי חודש</h3><p class="lg"></p><p id="read" class="read" role="status"></p><div id="mc"></div>
+<details style="margin-top:36px"><summary>הצגה כטבלה</summary><div style="overflow-x:auto"><table id="mt"></table></div></details></section>
+<section><h3>פעילויות לפי יום בשבוע</h3><p class="lg"></p><div id="wd"></div></section></div>
 <div class="row"><div><h3>תשלומים לפי חודש</h3><p id="ys" class="soft"></p></div></div><div id="bars"></div></section></main>
-<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">עריכת אימון</h2><form id="ef">
-<label>פעילות<select id="e-type"><option value="swim">שחיה בים</option><option value="tennis">טניס</option></select></label>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">עריכת רישום</h2><form id="ef">
+<label>פעילות<select id="e-type"></select></label>
 <label>תאריך<input id="e-date" type="date" required></label>
 <label>מחיר (₪)<input id="e-price" type="number" min="0" step="any" inputmode="decimal" required></label>
 <label>הערה<input id="e-note" maxlength="200"></label>
 <div class="row"><button class="main">שמירה</button><button type="button" id="del">מחיקה</button><button type="button" data-x>ביטול</button></div></form></dialog>
-<dialog id="pdlg" aria-labelledby="ph"><h2 id="ph">מחיר לאימון</h2><p class="soft">חל על אימונים חדשים. אימונים שכבר נרשמו שומרים על המחיר שלהם.</p><form id="pf">
-<label>שחיה בים, גיא (₪)<input id="s-swim" type="number" min="0" step="any" inputmode="decimal" required></label>
-<label>טניס, ג׳רמי (₪)<input id="s-tennis" type="number" min="0" step="any" inputmode="decimal" required></label>
-<div class="row"><button class="main">שמירה</button><button type="button" data-x>ביטול</button></div></form></dialog>
+<dialog id="mdlg" aria-labelledby="mh"><h2 id="mh">ניהול פעילויות</h2><div id="alist"></div><div class="row"><button type="button" class="main" id="anew">הוספת פעילות</button><button type="button" data-x>סגירה</button></div></dialog>
+<dialog id="adlg" aria-labelledby="ah"><h2 id="ah"></h2><p class="soft" id="an"></p><form id="af">
+<label>שם הפעילות<input id="a-name" required maxlength="40" pattern=".*\S.*"></label>
+<label>למי משלמים<input id="a-who" maxlength="30"></label>
+<div class="two"><label>מחיר (₪)<input id="a-price" type="number" min="0" step="any" inputmode="decimal" required></label>
+<label>כל רישום הוא<select id="a-unit"><option>אימון</option><option>שיעור</option><option>מפגש</option><option>טיפול</option><option>ביקור</option></select></label></div>
+<label>אמצעי תשלום<select id="a-pay"><option value="">לא צוין</option><option>מזומן</option><option>ביט</option><option>העברה בנקאית</option><option>צ׳ק</option><option>אשראי</option></select></label>
+<label class="chk" id="a-hl"><input type="checkbox" id="a-hide">להסתיר מהעמוד הראשי (ההיסטוריה נשמרת)</label>
+<p id="a-warn" role="alert" hidden style="color:var(--err)"></p>
+<div class="row"><button class="main" id="a-save">שמירה</button><button type="button" id="a-del">מחיקה</button><button type="button" data-x>ביטול</button></div></form></dialog>
 <dialog id="bdlg" aria-labelledby="bh"><h2 id="bh">שחזור מגיבוי</h2><p class="soft">לפני השחזור נשמר גיבוי של המצב הנוכחי.</p><div id="blist"></div><button type="button" data-x>סגירה</button></dialog>
 <dialog id="gdlg" aria-labelledby="gh"><h2 id="gh">מזהה הלקוח של Google</h2><p class="soft">אותו Client ID שמופיע בקוד של מעקב הסדרות, בקבוע GCID.</p><form id="gf"><label>Client ID<input id="g-id" dir="ltr" required pattern="\s*[0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com\s*"></label><div class="row"><button class="main">שמירה</button><button type="button" data-x>ביטול</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo">ביטול</button></div>
@@ -125,16 +125,23 @@ input,select{height:46px;width:100%;border:1px solid var(--soft);border-radius:1
 const GCID='';
 (()=>{
 'use strict'; // בלי זה פונקציות כאן דורסות את window.open, שחלון ההתחברות של Google צריך
-const $=i=>document.getElementById(i),N={swim:'שחיה בים',tennis:'טניס'},T=['swim','tennis'],C={swim:'גיא',tennis:'ג׳רמי'};
+const $=i=>document.getElementById(i);
+// פעילויות ברירת מחדל. עריכה באפליקציה נשמרת כפריט act-<id> וגוברת על מה שכתוב כאן.
+const BASE=[{id:'swim',name:'שחיה בים',who:'גיא',unit:'אימון',price:60,pay:'',c:1},{id:'tennis',name:'טניס',who:'ג׳רמי',unit:'אימון',price:125,pay:'',c:2},{id:'english',name:'שיעור פרטי באנגלית',who:'אילנה',unit:'שיעור',price:null,pay:'מזומן',c:3}];
+const UN={'אימון':'אימונים','שיעור':'שיעורים','מפגש':'מפגשים','טיפול':'טיפולים','ביקור':'ביקורים'},ART={swim:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0f7c9b" d="M0 105q50-22 100 0t100 0 100 0 100 0v195H0z"/><path fill="#1593b0" d="M0 160q50-22 100 0t100 0 100 0 100 0v140H0z"/><g><path d="M104 172Q128 108 176 122L200 138" fill="none" stroke="#e9b48c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M168 176q50-34 128-8l-8 20H172z" fill="#e9b48c"/><path d="M226 158q40-6 70 10l-8 20h-58z" fill="#10252e"/><circle cx="160" cy="162" r="21" fill="#e9b48c"/><path d="M140 158a21 21 0 0 1 41-2z" fill="#dcf03c"/></g><path fill="#0b718f" d="M0 184q50-20 100 0t100 0 100 0 100 0v116H0z"/><path fill="none" stroke="#bfeaf2" stroke-width="4" stroke-linecap="round" d="M74 178q26-9 50 4M296 180q26-9 48 3"/><path fill="#085a75" d="M0 238q50-20 100 0t100 0 100 0 100 0v62H0z"/></svg>`,tennis:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c65a38" d="M95 90h210l75 210H20z"/><path fill="none" stroke="#fff" stroke-width="4" d="M95 90h210l75 210M95 90 20 300M122 90 62 300M278 90l60 210M200 160v140"/><path fill="#1d3038" opacity=".55" d="M50 118h300v42H50z"/><path stroke="#fff" stroke-width="6" d="M46 118h308"/><path stroke="#10252e" stroke-width="6" d="M48 112v54M352 112v54"/><ellipse cx="262" cy="226" rx="24" ry="6" fill="#8c341d"/><circle cx="250" cy="196" r="23" fill="#dcf03c"/><path fill="none" stroke="#fff" stroke-width="3" d="M233 181q18 14 5 35M267 180q-17 14-4 33"/></svg>`,
+english:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#5a3aa3" d="M0 218h400v82H0z"/><path fill="#2f1c61" d="M28 238h226l12 12H16z"/><path fill="#e9e2fb" d="M141 142q-50-26-108-8v100q58-16 108 8z"/><path fill="#fff" d="M141 142q50-26 108-8v100q-58-16-108 8z"/><path fill="none" stroke="#b9a8e6" stroke-width="5" stroke-linecap="round" d="M160 162q32-12 70-7M160 182q32-12 70-7M160 202q22-9 44-8"/><text x="87" y="200" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="800" font-size="46" fill="#4a2f8f">Aa</text><path fill="#dcf03c" d="M52 62h92q12 0 12 12v28q0 12-12 12H92l-18 16v-16H52q-12 0-12-12V74q0-12 12-12z"/><text x="98" y="97" text-anchor="middle" direction="ltr" font-family="Rubik,Arial" font-weight="700" font-size="25" fill="#17240a">Hello</text></svg>`,
+other:`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#000" opacity=".18" d="M0 226h400v74H0z"/><rect x="52" y="96" width="150" height="138" rx="12" fill="#fff"/><path fill="#17240a" opacity=".75" d="M52 126v-18q0-12 12-12h126q12 0 12 12v18z"/><path stroke="#fff" stroke-width="8" stroke-linecap="round" d="M88 86v22M166 86v22"/><path fill="none" stroke="#17240a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="m94 180 24 24 44-50"/></svg>`};
+let A=new Map(),T=[]; // כל הפעילויות, והסדר שלהן
+const nm=t=>A.get(t).name,who=t=>A.get(t).who||A.get(t).name,bg=t=>`background:var(--c${A.get(t).c})`,vis=t=>!A.get(t).hide;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
 const fmt=(s,o)=>D(s).toLocaleDateString('he-IL',o),mon=s=>fmt(s,{month:'long',year:'numeric'}),day=s=>fmt(s,{weekday:'long',day:'numeric',month:'long'});
 const money=n=>(+n||0).toLocaleString('he-IL',{maximumFractionDigits:2})+' ₪';
 const r2=n=>Math.round(n*100)/100;
-const cnt=n=>n===1?'אימון אחד':n+' אימונים';
+const cnt=(n,t)=>{const u=t&&A.get(t).unit;return u?(n===1?u+' אחד':n+' '+UN[u]):n===1?'פעילות אחת':n+' פעילויות'};
 const sum=a=>Math.round(a.reduce((x,s)=>x+s.price,0)*100)/100;
-let all=[],pays={},prices={swim:60,tennis:125},view=today().slice(0,7),sel=null,edit=null,undoFn=null,timer;
+let all=[],pays={},view=today().slice(0,7),sel=null,edit=null,undoFn=null,timer;
 const inM=m=>all.filter(s=>s.date.slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
 const err=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
 function toast(t,u){clearTimeout(timer);$('tt').textContent=t;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -155,9 +162,15 @@ const sig=a=>a.map(x=>x.id+':'+x.u+':'+(x.del?1:0)).sort().join('|');
 let store=readLocal(),dirty=get(LD)==='1';
 function derive(){
   const L=store.filter(x=>!x.del);
-  all=L.filter(x=>x.k==='session'&&N[x.type]&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({id:x.id,type:x.type,date:x.date,price:+x.price||0,note:String(x.note||''),at:+x.at||0}));
-  pays={};for(const x of L){const q=x.k==='payment'&&/^pay-(\d{4}-\d\d)(?:-(swim|tennis))?$/.exec(x.id);if(q)(pays[q[1]]??={})[q[2]||'old']=+x.amount||0}
-  const p=L.find(x=>x.id==='prices');prices=p?{swim:+p.swim||0,tennis:+p.tennis||0}:{swim:60,tennis:125};
+  all=L.filter(x=>x.k==='session'&&typeof x.type==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map(x=>({id:x.id,type:x.type,date:x.date,price:+x.price||0,note:String(x.note||''),at:+x.at||0}));
+  pays={};for(const x of L){const q=x.k==='payment'&&/^pay-(\d{4}-\d\d)(?:-([\w-]+))?$/.exec(x.id);if(q)(pays[q[1]]??={})[q[2]||'old']=+x.amount||0}
+  // מחירים מהגרסה הקודמת, ואז עריכות ופעילויות חדשות
+  const p=L.find(x=>x.id==='prices');A=new Map(BASE.map(a=>[a.id,{...a,...(p&&Number.isFinite(+p[a.id])&&p[a.id]!==undefined?{price:+p[a.id]}:{})}]));
+  for(const x of L.filter(x=>x.k==='activity'&&x.id.startsWith('act-')).sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1))){const id=x.id.slice(4),c=x.c>=1&&x.c<=7?Math.floor(x.c):A.get(id)?.c||Math.min(A.size+1,7);
+    A.set(id,{id,c,at:+x.at||0,name:String(x.name||'פעילות'),who:String(x.who||''),unit:UN[x.unit]?x.unit:'מפגש',price:x.price===null||!Number.isFinite(+x.price)?null:+x.price,pay:String(x.pay||''),hide:!!x.hide})}
+  for(const x of L)if(x.k==='activity'&&x.gone)A.delete(x.id.slice(4));
+  for(const s of all)if(!A.has(s.type))A.set(s.type,{ghost:true,id:s.type,c:7,name:'פעילות אחרת',who:'',unit:'מפגש',price:null,pay:'',hide:true});
+  T=[...A.keys()];
 }
 function commit(a){const m=merge(readLocal(),a);localStorage.setItem(LS,JSON.stringify(m));store=m;derive()}
 const setDirty=v=>{localStorage.setItem(LD,v?'1':'0');dirty=v};
@@ -230,56 +243,60 @@ async function restore(id){
 
 const kind=(m,t)=>inM(m).filter(s=>s.type===t);
 // תשלומים לחודש לפי פעילות. רישום ישן, מלפני ההפרדה בין המאמנים, מתחלק ביניהם.
-function paidOf(m){const p=pays[m]||{};if(p.old===undefined)return{swim:p.swim||0,tennis:p.tennis||0};
-  const a=Math.min(p.old,sum(kind(m,'swim')));return{swim:p.swim??a,tennis:p.tennis??r2(p.old-a)}}
-function setPaid(m,v){touch(...T.map(t=>v[t]?{id:`pay-${m}-${t}`,k:'payment',amount:v[t]}:{id:`pay-${m}-${t}`,del:1}),...(pays[m]?.old!==undefined?[{id:'pay-'+m,del:1}]:[]))}
+function paidOf(m){const p=pays[m]||{},o=Object.fromEntries(T.map(t=>[t,p[t]||0]));if(p.old===undefined)return o;
+  const a=Math.min(p.old,sum(kind(m,'swim')));return{...o,swim:p.swim??a,tennis:p.tennis??r2(p.old-a)}}
+function setPaid(m,k,v){const one=(t,n)=>n?{id:`pay-${m}-${t}`,k:'payment',amount:n}:{id:`pay-${m}-${t}`,del:1},o=paidOf(m),old=pays[m]?.old!==undefined;
+  touch(...(old?['swim','tennis'].filter(t=>t!==k).map(t=>one(t,o[t])):[]),one(k,v),...(old?[{id:'pay-'+m,del:1}]:[]))}
 let focusM=null;
 function report(y){
-  const Y=all.filter(s=>s.date.startsWith(y)),M=[...Array(12)].map((_,i)=>{const m=y+'-'+p2(i+1);return{m,swim:kind(m,'swim').length,tennis:kind(m,'tennis').length}});
-  const act=M.filter(x=>x.swim+x.tennis).length||1,dec=n=>n.toLocaleString('he-IL',{maximumFractionDigits:1});
-  $('kpi').innerHTML=[[dec(Y.length),'אימונים השנה'],[dec(Y.length/act),'אימונים בממוצע לחודש פעיל'],[money(Math.round(sum(Y)/act)),'עלות ממוצעת לחודש פעיל']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
-  const top=Math.max(...M.flatMap(x=>[x.swim,x.tennis])),step=[1,2,5,10,20,50,100].find(k=>top<=k*4)||200,max=Math.max(step*2,Math.ceil(top/step)*step);
+  const Y=all.filter(s=>s.date.startsWith(y)),R=T.filter(t=>vis(t)||Y.some(s=>s.type===t)),num=(a,k)=>a.filter(s=>s.type===k).length;
+  const M=[...Array(12)].map((_,i)=>{const m=y+'-'+p2(i+1),a=inM(m);return{m,all:a.length,...Object.fromEntries(R.map(t=>['n:'+t,num(a,t)]))}}),n=(x,t)=>x['n:'+t];
+  const act=M.filter(x=>x.all).length||1,dec=n=>n.toLocaleString('he-IL',{maximumFractionDigits:1}),stack=R.length>3;
+  document.querySelectorAll('.lg').forEach(e=>e.innerHTML=R.map(t=>`<span><i class="d" style="${bg(t)}"></i>${esc(nm(t))}</span>`).join(''));
+  $('kpi').innerHTML=[[dec(Y.length),'פעילויות השנה'],[dec(Y.length/act),'פעילויות בממוצע לחודש פעיל'],[money(Math.round(sum(Y)/act)),'עלות ממוצעת לחודש פעיל']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const top=Math.max(0,...M.flatMap(x=>stack?[x.all]:R.map(t=>n(x,t)))),step=[1,2,5,10,20,50,100].find(k=>top<=k*4)||200,max=Math.max(step*2,Math.ceil(top/step)*step);
   const foc=document.activeElement?.dataset?.r;
   let g='';for(let v=0;v<=max;v+=step)g+=`<div class="gl" style="bottom:${v/max*100}%"><span>${v}</span></div>`;
-  const say=x=>fmt(x.m,{month:'long'})+': '+T.map(t=>N[t]+' '+x[t]).join(', ')+', סה״כ '+(x.swim+x.tennis);
-  $('mc').innerHTML=g+'<div class="ms">'+M.map((x,i)=>`<button data-r="${x.m}" aria-label="${say(x)}"><i>${T.map(t=>`<span class="${t}" style="height:${x[t]/max*100}%"></span>`).join('')}</i><small>${i+1}</small></button>`).join('')+'</div>';
+  const say=x=>fmt(x.m,{month:'long'})+': '+R.map(t=>nm(t)+' '+n(x,t)).join(', ')+', סה״כ '+x.all;
+  $('mc').innerHTML=g+`<div class="ms" style="--n:${R.length}">`+M.map((x,i)=>`<button data-r="${x.m}" aria-label="${esc(say(x))}"><i class="${stack?'st':''}">${R.filter(t=>!stack||n(x,t)).map(t=>`<span style="${bg(t)};height:${n(x,t)/max*100}%"></span>`).join('')}</i><small>${i+1}</small></button>`).join('')+'</div>';
   const pick=m=>{const x=M.find(k=>k.m===m);if(!x)return;focusM=m;$('read').textContent=say(x);$('mc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r===m))};
-  $('mc').onpointerover=$('mc').onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(b.dataset.r)};pickM=pick;
+  $('mc').onpointermove=$('mc').onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(b.dataset.r)};pickM=pick;
   pick(focusM?.startsWith(y)?focusM:view);if(foc)$('mc').querySelector(`[data-r="${foc}"]`)?.focus();
-  $('mt').innerHTML=M.filter(x=>x.swim+x.tennis).map(x=>`<tr><td>${fmt(x.m,{month:'long'})}</td><td>${x.swim}</td><td>${x.tennis}</td><td>${x.swim+x.tennis}</td></tr>`).join('')||'<tr><td colspan="4">אין אימונים בשנה הזאת</td></tr>';
-  const W=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'].map((n,i)=>({n,...Object.fromEntries(T.map(t=>[t,Y.filter(s=>s.type===t&&D(s.date).getDay()===i).length]))})),wm=Math.max(1,...W.map(w=>w.swim+w.tennis));
-  $('wd').innerHTML=W.map(w=>`<div class="wr" title="${T.map(t=>N[t]+' '+w[t]).join(', ')}"><span>${w.n}</span><div>${T.filter(t=>w[t]).map(t=>`<span class="${t}" style="width:${w[t]/wm*85}%" role="img" aria-label="${N[t]} ${w[t]}"></span>`).join('')}<b>${w.swim+w.tennis}</b></div></div>`).join('');
+  $('mt').innerHTML=`<thead><tr><th>חודש</th>${R.map(t=>`<th>${esc(nm(t))}</th>`).join('')}<th>סה״כ</th></tr></thead><tbody>${M.filter(x=>x.all).map(x=>`<tr><td>${fmt(x.m,{month:'long'})}</td>${R.map(t=>`<td>${n(x,t)}</td>`).join('')}<td>${x.all}</td></tr>`).join('')||`<tr><td colspan="${R.length+2}">אין פעילויות בשנה הזאת</td></tr>`}</tbody>`;
+  const W=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'].map((d,i)=>({d,a:Y.filter(s=>D(s.date).getDay()===i)})),wm=Math.max(1,...W.map(w=>w.a.length));
+  $('wd').innerHTML=W.map(w=>`<div class="wr" title="${esc(R.map(t=>nm(t)+' '+num(w.a,t)).join(', '))}"><span>${w.d}</span><div>${R.filter(t=>num(w.a,t)).map(t=>`<span style="${bg(t)};width:${num(w.a,t)/wm*85}%" role="img" aria-label="${esc(nm(t))} ${num(w.a,t)}"></span>`).join('')}<b>${w.a.length}</b></div></div>`).join('');
 }
+let addHtml='';
 let pickM=null;
 function draw(){
   const L=inM(view),tot=sum(L),paid=paidOf(view),now=today();
   $('month').textContent=mon(view);$('next').disabled=view>=now.slice(0,7);
-  const owe=r2(T.reduce((x,t)=>x+Math.max(0,sum(kind(view,t))-paid[t]),0));
+  const H=T.filter(t=>vis(t)||paid[t]||L.some(s=>s.type===t)),due=t=>Math.max(0,sum(kind(view,t))-paid[t]),owe=r2(H.reduce((x,t)=>x+due(t),0)),cash=r2(H.filter(t=>A.get(t).pay==='מזומן').reduce((x,t)=>x+due(t),0));
   $('total').textContent=money(tot);
-  $('status').textContent=!L.length?'עוד לא נרשמו אימונים בחודש הזה':owe?'נשאר לשלם '+money(owe):'הכול שולם';
+  $('status').textContent=!L.length?'עוד לא נרשמו פעילויות בחודש הזה':owe?'נשאר לשלם '+money(owe)+(cash?', מזה '+money(cash)+' במזומן':''):'הכול שולם';
   const fb=document.activeElement?.closest?.('#coaches button'),fk=fb&&[fb.dataset.a,fb.dataset.t];
-  $('coaches').innerHTML=T.map(t=>{const a=L.filter(s=>s.type===t),c=sum(a),p=paid[t],l=r2(c-p);
-    return`<div class="co"><span class="d ${t}"></span><p><b>${C[t]}</b><span>${N[t]}, ${a.length?cnt(a.length):'אין אימונים'}</span></p><p class="sum"><b>${money(c)}</b><span>${!c&&!p?'אין מה לשלם':!p?'לא שולם':l>0?'נשאר לשלם '+money(l):l<0?'שולם ביתר '+money(-l):'שולם'}</span></p><div class="acts"><button data-a="pay" data-t="${t}" class="${p&&l<=0?'':'main'}" ${!c&&!p?'disabled':''} aria-label="${p&&l<=0?'ביטול סימון התשלום':'סימון כשולם'}, ${C[t]}">${p&&l<=0?'ביטול התשלום':'סימון כשולם'}</button><button data-a="copy" data-t="${t}" ${a.length?'':'disabled'} aria-label="העתקת סיכום, ${C[t]}">העתקת סיכום</button></div></div>`}).join('');
+  $('coaches').innerHTML=H.map(t=>{const a=L.filter(s=>s.type===t),c=sum(a),p=paid[t],l=r2(c-p);
+    return`<div class="co"><span class="d" style="${bg(t)}"></span><p><b>${esc(who(t))}</b><span>${A.get(t).who?esc(nm(t))+', ':''}${a.length?cnt(a.length,t):'אין '+UN[A.get(t).unit]}${A.get(t).pay?'. תשלום: '+esc(A.get(t).pay):''}</span></p><p class="sum"><b>${money(c)}</b><span>${!c&&!p?'אין מה לשלם':!p?'לא שולם':l>0?'נשאר לשלם '+money(l):l<0?'שולם ביתר '+money(-l):'שולם'}</span></p><div class="acts"><button data-a="pay" data-t="${t}" class="${p&&l<=0?'':'main'}" ${!c&&!p?'disabled':''} aria-label="${p&&l<=0?'ביטול סימון התשלום':'סימון כשולם'}, ${esc(who(t))}">${p&&l<=0?'ביטול התשלום':'סימון כשולם'}</button><button data-a="copy" data-t="${t}" ${a.length?'':'disabled'} aria-label="העתקת סיכום, ${esc(who(t))}">העתקת סיכום</button></div></div>`}).join('');
   if(fk)$('coaches').querySelector(`[data-a="${fk[0]}"][data-t="${fk[1]}"]`)?.focus();
-  $('prices').disabled=false;
-  for(const t of T){$('p-'+t).textContent=money(prices[t])+' לאימון עם '+C[t];$('b-'+t).textContent=sel&&sel!==now?'הוספה ל־'+fmt(sel,{day:'numeric',month:'numeric'}):'הוספה להיום'}
-  $('sea').disabled=$('court').disabled=false;
-  $('hint').textContent=sel?'נבחר '+day(sel):'בחרו יום כדי להוסיף לו אימון';
+  const on=sel&&sel!==now?'הוספה ל־'+fmt(sel,{day:'numeric',month:'numeric'}):'הוספה להיום';
+  const ah=T.filter(vis).map(t=>{const a=A.get(t);return`<button data-t="${esc(t)}" style="background:${t==='swim'?'var(--sea)':t==='tennis'?'var(--clay)':t==='english'?'#4a2f8f':`color-mix(in srgb,var(--c${a.c}) 68%,#000)`}">${ART[t]||ART.other}<span class="t">${esc(a.name)}</span><span>${a.price===null?'עוד לא נקבע מחיר':money(a.price)+' ל'+a.unit}${a.who?' עם '+esc(a.who):''}</span><span class="plus">${on}</span></button>`}).join('')||'<p class="w" style="padding-block:24px">אין פעילויות מוצגות. אפשר להוסיף או להחזיר ב"ניהול פעילויות".</p>';
+  if(ah!==addHtml){const ft=document.activeElement?.closest?.('#add button')?.dataset.t;$('add').innerHTML=addHtml=ah;if(ft)[...$('add').children].find(b=>b.dataset.t===ft)?.focus()}
+  $('hint').textContent=sel?'נבחר '+day(sel):'בחרו יום כדי להוסיף לו פעילות';
   const foc=document.activeElement?.dataset?.d,f=D(view),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
   let h=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(f.getDay());
   for(let i=1;i<=n;i++){const d=view+'-'+p2(i),a=L.filter(s=>s.date===d);
-    h+=`<button data-d="${d}" class="${d===now?'today ':''}${d===sel?'sel':''}" aria-pressed="${d===sel}" aria-label="${esc(day(d)+(a.length?', '+a.map(s=>N[s.type]).join(', '):''))}" ${d>now?'disabled':''}>${i}<span class="dots">${a.slice(0,2).map(s=>`<span class="d ${s.type}"></span>`).join('')}${a.length>2?'+':''}</span></button>`}
+    h+=`<button data-d="${d}" class="${d===now?'today ':''}${d===sel?'sel':''}" aria-pressed="${d===sel}" aria-label="${esc(day(d)+(a.length?', '+a.map(s=>nm(s.type)).join(', '):''))}" ${d>now?'disabled':''}>${i}<span class="dots">${a.slice(0,2).map(s=>`<span class="d" style="${bg(s.type)}"></span>`).join('')}${a.length>2?'+':''}</span></button>`}
   $('cal').innerHTML=h;if(foc)$('cal').querySelector(`[data-d="${foc}"]`)?.focus();
-  $('lh').textContent=L.length?'החודש: '+cnt(L.length):'אימונים החודש';
-  $('list').innerHTML=T.map(t=>{const a=L.filter(s=>s.type===t);return`<div class="grp" data-k="${t}"><h3><span class="d ${t}"></span>${N[t]}<em>${C[t]}${a.length?', '+money(sum(a)):''}</em><strong>${a.length}</strong></h3>${a.map(s=>`<button data-id="${esc(s.id)}" aria-label="${esc('עריכה: '+N[t]+', '+day(s.date))}"><span></span><span>${esc(day(s.date))}${s.note?`<small>${esc(s.note)}</small>`:''}</span><b>${money(s.price)}</b><span class="soft">עריכה</span></button>`).join('')||`<p class="soft" style="padding-top:10px">אין אימונים החודש</p>`}</div>`}).join('');
+  $('lh').textContent=L.length?'החודש: '+cnt(L.length):'פעילויות החודש';
+  $('list').innerHTML=H.map(t=>{const a=L.filter(s=>s.type===t);return`<div class="grp" data-k="${esc(t)}"><h3><span class="d" style="${bg(t)}"></span>${esc(nm(t))}<em>${[A.get(t).who&&esc(A.get(t).who),a.length&&money(sum(a))].filter(Boolean).join(', ')}</em><strong>${a.length}</strong></h3>${a.map(s=>`<button data-id="${esc(s.id)}" aria-label="${esc('עריכה: '+nm(t)+', '+day(s.date))}"><span></span><span>${esc(day(s.date))}${s.note?`<small>${esc(s.note)}</small>`:''}</span><b>${money(s.price)}</b><span class="soft">עריכה</span></button>`).join('')||`<p class="soft" style="padding-top:10px">אין ${UN[A.get(t).unit]} החודש</p>`}</div>`}).join('');
   const y=view.slice(0,4),ms=[...Array(12)].map((_,i)=>y+'-'+p2(i+1)).filter(m=>inM(m).length||T.some(t=>paidOf(m)[t])),mx=Math.max(1,...ms.map(m=>sum(inM(m))));
   $('yh').textContent='דוחות לשנת '+y;$('yn').disabled=y>=now.slice(0,4);report(y);
-  $('ys').textContent=T.map(t=>C[t]+': '+money(sum(all.filter(s=>s.type===t&&s.date.startsWith(y))))).join(' · ');
-  $('bars').innerHTML=ms.map(m=>{const a=inM(m),t=sum(a),q=paidOf(m),u=T.filter(k=>sum(a.filter(s=>s.type===k))>q[k]);return`<button data-m="${m}"><span>${fmt(m,{month:'long'})}</span><span class="bar">${T.map(k=>`<span class="${k}" style="width:${sum(a.filter(s=>s.type===k))/mx*100}%"></span>`).join('')}</span><span><b>${money(t)}</b> <span class="soft">${!u.length?'שולם':u.length===1?'לא שולם ל'+C[u[0]]:'לא שולם'}</span></span></button>`}).join('')||'<p class="soft">כאן יופיע הסכום של כל חודש.</p>';
+  $('ys').textContent=T.map(t=>[t,sum(all.filter(s=>s.type===t&&s.date.startsWith(y)))]).filter(x=>x[1]).map(([t,v])=>who(t)+': '+money(v)).join(' · ');
+  $('bars').innerHTML=ms.map(m=>{const a=inM(m),t=sum(a),q=paidOf(m),u=T.filter(k=>sum(a.filter(s=>s.type===k))>q[k]);return`<button data-m="${m}"><span>${fmt(m,{month:'long'})}</span><span class="bar">${T.map(k=>`<span style="${bg(k)};width:${sum(a.filter(s=>s.type===k))/mx*100}%"></span>`).join('')}</span><span><b>${money(t)}</b> <span class="soft">${!u.length?'שולם':u.length===1?'לא שולם ל'+esc(who(u[0])):'לא שולם'}</span></span></button>`}).join('')||'<p class="soft">כאן יופיע הסכום של כל חודש.</p>';
 }
-$('add').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  const t=b.dataset.t,s={id:crypto.randomUUID(),type:t,date:sel||today(),price:prices[t],note:'',at:Date.now()};
-  view=focusM=s.date.slice(0,7);run(()=>put(s),`נרשם: ${N[t]}, ${day(s.date)}`,()=>run(()=>rm(s.id),'האימון הוסר'))};
+function record(t){const s={id:crypto.randomUUID(),type:t,date:sel||today(),price:A.get(t).price,note:'',at:Date.now()};
+  view=focusM=s.date.slice(0,7);run(()=>put(s),`נרשם: ${nm(t)}, ${day(s.date)}`,()=>run(()=>rm(s.id),'הרישום הוסר'))}
+$('add').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;A.get(t).price===null?openAct(t,true):record(t)};
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=sel===b.dataset.d?null:b.dataset.d;draw()}};
 const go=n=>{const d=D(view);d.setMonth(d.getMonth()+n);view=iso(d).slice(0,7);focusM=view;sel=null;draw()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
@@ -290,7 +307,7 @@ $('bars').onclick=e=>{const b=e.target.closest('[data-m]');if(b){view=focusM=b.d
 // הדוחות הם מסך נפרד לפי הכתובת (#reports), כך שגם כפתור "חזרה" של הטלפון עובד
 let inApp=false,homeY=0;
 const goHome=()=>{homeY=0;if(inApp)history.back();else location.hash=''};
-function route(first){const R=location.hash==='#reports';for(const i of['top','add','home'])$(i).hidden=R;$('reports').hidden=!R;if(!R)inApp=false;
+function route(first){const R=location.hash==='#reports';for(const i of['top','add','addnew','home'])$(i).hidden=R;$('reports').hidden=!R;if(!R)inApp=false;
   if(first!==true){scrollTo(0,R?0:homeY);$(R?'yh':'rep').focus({preventScroll:true})}}
 $('rep').onclick=()=>{homeY=scrollY;inApp=true;location.hash='reports'};$('back').onclick=goHome;
 addEventListener('hashchange',route);route(true);
@@ -298,25 +315,52 @@ $('undo').onclick=()=>{const f=undoFn;$('toast').hidden=true;f&&f()};
 $('coaches').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.t,m=view;
   if(b.dataset.a==='copy')return copy(m,k);
   const old=paidOf(m),c=sum(kind(m,k)),v=old[k]&&c<=old[k]?0:c;
-  run(()=>setPaid(m,{...old,[k]:v}),v?`${C[k]}, ${mon(m)}: סומן כשולם ${money(v)}`:`סימון התשלום ל${C[k]} בוטל`,()=>run(()=>setPaid(m,{...paidOf(m),[k]:old[k]}),'הפעולה בוטלה'))};
+  run(()=>setPaid(m,k,v),v?`${who(k)}, ${mon(m)}: סומן כשולם ${money(v)}`:`סימון התשלום ל${who(k)} בוטל`,()=>run(()=>setPaid(m,k,old[k]),'הפעולה בוטלה'))};
 async function copy(m,k){const a=kind(m,k).reverse(),p=paidOf(m)[k],c=sum(a);
-  const x=[`סיכום אימוני ${N[k]}, ${mon(m)}`,`${cnt(a.length)}: ${a.map(s=>fmt(s.date,{day:'numeric',month:'numeric'})).join(', ')}`,'סה״כ: '+money(c),...(p?['שולם: '+money(p),...(c>p?['נשאר לתשלום: '+money(r2(c-p))]:[])]:[])].join('\n');
-  try{await navigator.clipboard.writeText(x);toast(`הסיכום הועתק. אפשר להדביק בהודעה ל${C[k]}`)}catch{toast('ההעתקה נחסמה בדפדפן')}}
-function openEdit(s,v=s){edit=s.id;$('e-type').value=v.type;$('e-date').value=v.date;$('e-date').max=today();$('e-price').value=v.price;$('e-note').value=v.note;$('dlg').showModal()}
+  const x=[`סיכום ${nm(k)}, ${mon(m)}`,`${cnt(a.length,k)}: ${a.map(s=>fmt(s.date,{day:'numeric',month:'numeric'})).join(', ')}`,'סה״כ: '+money(c),...(p?['שולם: '+money(p),...(c>p?['נשאר לתשלום: '+money(r2(c-p))]:[])]:[])].join('\n');
+  try{await navigator.clipboard.writeText(x);toast(`הסיכום הועתק. אפשר להדביק בהודעה ל${who(k)}`)}catch{toast('ההעתקה נחסמה בדפדפן')}}
+function openEdit(s,v=s){edit=s.id;$('e-type').innerHTML=T.filter(t=>vis(t)||t===s.type||t===v.type).map(t=>`<option value="${esc(t)}">${esc(nm(t))}</option>`).join('');$('e-type').value=v.type;$('e-date').value=v.date;$('e-date').max=today();$('e-price').value=v.price;$('e-note').value=v.note;$('dlg').showModal()}
 $('list').onclick=e=>{const b=e.target.closest('[data-id]'),s=b&&all.find(x=>x.id===b.dataset.id);if(s)openEdit(s)};
-$('e-type').onchange=()=>$('e-price').value=prices[$('e-type').value];
-$('ef').onsubmit=async e=>{e.preventDefault();const o=all.find(s=>s.id===edit);if(!o){$('dlg').close();return toast('האימון כבר נמחק')}
+$('e-type').onchange=()=>$('e-price').value=A.get($('e-type').value).price??'';
+$('ef').onsubmit=async e=>{e.preventDefault();const o=all.find(s=>s.id===edit);if(!o){$('dlg').close();return toast('הרישום כבר נמחק')}
   const s={...o,type:$('e-type').value,date:$('e-date').value,price:+$('e-price').value,note:$('e-note').value.trim()};
-  $('dlg').close();if(!await run(()=>put(s),'האימון עודכן',()=>run(()=>put(o),'השינוי בוטל')))openEdit(o,s)};
-$('del').onclick=()=>{const o=all.find(s=>s.id===edit);$('dlg').close();if(o)run(()=>rm(o.id),'האימון נמחק',()=>run(()=>put(o),'האימון שוחזר'))};
-$('prices').onclick=()=>{for(const t of T)$('s-'+t).value=prices[t];$('pdlg').showModal()};
-$('pf').onsubmit=async e=>{e.preventDefault();const v={swim:+$('s-swim').value,tennis:+$('s-tennis').value};$('pdlg').close();if(!await run(()=>touch({id:'prices',k:'prices',...v}),'המחירים עודכנו')){for(const t of T)$('s-'+t).value=v[t];$('pdlg').showModal()}};
+  $('dlg').close();if(!await run(()=>put(s),'הרישום עודכן',()=>run(()=>put(o),'השינוי בוטל')))openEdit(o,s)};
+$('del').onclick=()=>{const o=all.find(s=>s.id===edit);$('dlg').close();if(o)run(()=>rm(o.id),'הרישום נמחק',()=>run(()=>put(o),'הרישום שוחזר'))};
+let actId=null,thenAdd=false;
+function openAct(id,add=false,v=id?A.get(id):{name:'',who:'',unit:'מפגש',price:null,pay:'',hide:false}){
+  actId=id;thenAdd=add;$('ah').textContent=id?(add?'כמה עולה '+v.unit+'?':'עריכת פעילות'):'פעילות חדשה';
+  $('an').textContent=add?'צריך לקבוע מחיר פעם אחת. מיד אחר כך הרישום יתווסף.':id?'שינוי מחיר חל על רישומים חדשים בלבד.':'';
+  $('a-name').value=v.name;$('a-who').value=v.who;$('a-price').value=v.price??'';$('a-unit').value=v.unit;
+  if(v.pay&&![...$('a-pay').options].some(o=>o.value===v.pay))$('a-pay').add(new Option(v.pay));$('a-pay').value=v.pay;
+  $('a-hide').checked=!!v.hide;$('a-hl').hidden=!id||add;$('a-save').textContent=add?'שמירה והוספה':'שמירה';
+  $('a-del').hidden=!id||add;$('a-del').textContent='מחיקה';$('a-warn').hidden=true;
+  $('adlg').showModal();$(add?'a-price':'a-name').focus()}
+function manage(){$('alist').innerHTML=T.filter(t=>!A.get(t).ghost).map(t=>{const a=A.get(t);return`<button type="button" data-t="${esc(t)}"><span class="d" style="${bg(t)}"></span><span>${esc(a.name)}<small>${[a.who,a.price===null?'בלי מחיר':money(a.price)+' ל'+a.unit,a.pay,a.hide?'מוסתרת':''].filter(Boolean).map(esc).join(', ')}</small></span><span class="soft">עריכה</span></button>`}).join('');if(!$('mdlg').open)$('mdlg').showModal()}
+const freeC=()=>[1,2,3,4,5,6].find(c=>![...A.values()].some(a=>a.c===c))||7;
+// מחיקה מוחקת גם את הרישומים וסימוני התשלום של הפעילות. ביטול מחזיר בדיוק את מה שהיה.
+function removeAct(id){
+  const ch=[BASE.some(a=>a.id===id)?{id:'act-'+id,k:'activity',gone:1}:{id:'act-'+id,del:1}]; // מחיקה של פעילות ברירת מחדל נשמרת לתמיד, אחרת הייתה חוזרת
+  for(const s of all)if(s.type===id)ch.push({id:s.id,del:1});
+  for(const m in pays){const old=pays[m].old!==undefined&&(id==='swim'||id==='tennis');
+    if(old){const o=id==='swim'?'tennis':'swim',n=paidOf(m)[o];ch.push({id:'pay-'+m,del:1});if(n)ch.push({id:`pay-${m}-${o}`,k:'payment',amount:n})}
+    if(pays[m][id]!==undefined)ch.push({id:`pay-${m}-${id}`,del:1})}
+  const was=new Map(store.filter(x=>!x.del).map(x=>[x.id,x])),back=ch.map(x=>was.get(x.id)||{id:x.id,del:1}),name=nm(id);
+  return run(()=>touch(...ch),`הפעילות "${name}" נמחקה`,()=>run(()=>touch(...back),`הפעילות "${name}" שוחזרה`));
+}
+$('a-del').onclick=async()=>{const n=all.filter(s=>s.type===actId).length;
+  if($('a-warn').hidden){$('a-warn').textContent=(n?`יימחקו גם ${cnt(n,actId)} וסימוני התשלום של הפעילות, מכל החודשים. כדי לשמור את ההיסטוריה, סמנו "להסתיר" במקום.`:'הפעילות תימחק.')+' לחצו שוב כדי למחוק.';$('a-warn').hidden=false;$('a-del').textContent='למחוק לגמרי';return}
+  if(!A.has(actId)||await removeAct(actId)){$('adlg').close();if($('mdlg').open)$('mdlg').close()}};
+$('manage').onclick=manage;$('anew').onclick=$('addnew').onclick=()=>openAct(null);
+$('alist').onclick=e=>{const b=e.target.closest('[data-t]');if(b)openAct(b.dataset.t)};
+$('af').onsubmit=async e=>{e.preventDefault();const isNew=!actId,id=actId||crypto.randomUUID(),add=thenAdd,was=store.find(x=>x.id==='act-'+id&&!x.del);
+  const v={name:$('a-name').value.trim(),who:$('a-who').value.trim(),unit:$('a-unit').value,price:+$('a-price').value,pay:$('a-pay').value,hide:$('a-hide').checked};
+  if(await run(()=>touch({id:'act-'+id,k:'activity',at:was?.at||(A.has(id)?0:Date.now()),c:A.get(id)?.c||freeC(),...v}),isNew?'הפעילות נוספה':'הפעילות עודכנה')){$('adlg').close();if(add)record(id);else if($('mdlg').open)manage()}};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 $('link').onclick=()=>{
   if(!gcid())return $('gdlg').showModal();
   if(!window.google?.accounts)return toast('שירות ההתחברות של Google עוד לא נטען. נסו שוב בעוד רגע');
-  ask('').then(()=>{localStorage.setItem(LK,'1');state='';return syncNow()}).then(k=>toast(k?'מחובר. האימונים נשמרים בדרייב':'התחברנו, אבל הסנכרון נכשל'),()=>{status();toast('ההתחברות לדרייב לא הושלמה')});
+  ask('').then(()=>{localStorage.setItem(LK,'1');state='';return syncNow()}).then(k=>toast(k?'מחובר. הפעילויות נשמרות בדרייב':'התחברנו, אבל הסנכרון נכשל'),()=>{status();toast('ההתחברות לדרייב לא הושלמה')});
 };
 $('gf').onsubmit=e=>{e.preventDefault();localStorage.setItem(LG,$('g-id').value.trim());$('gdlg').close();toast('נשמר. עכשיו לחצו שוב על חיבור')};
 $('baks').onclick=async()=>{$('blist').textContent='טוען…';$('bdlg').showModal();
